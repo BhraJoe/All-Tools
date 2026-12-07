@@ -386,6 +386,34 @@ public final class AppDao_Impl implements AppDao {
   }
 
   @Override
+  public boolean isFavourite(final String toolId) {
+    final String _sql = "SELECT EXISTS(SELECT 1 FROM favourites WHERE toolId = ?)";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 1);
+    int _argIndex = 1;
+    if (toolId == null) {
+      _statement.bindNull(_argIndex);
+    } else {
+      _statement.bindString(_argIndex, toolId);
+    }
+    __db.assertNotSuspendingTransaction();
+    final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+    try {
+      final boolean _result;
+      if (_cursor.moveToFirst()) {
+        final int _tmp;
+        _tmp = _cursor.getInt(0);
+        _result = _tmp != 0;
+      } else {
+        _result = false;
+      }
+      return _result;
+    } finally {
+      _cursor.close();
+      _statement.release();
+    }
+  }
+
+  @Override
   public List<RecentToolEntity> getRecents() {
     final String _sql = "SELECT * FROM recent_tools ORDER BY lastUsedAt DESC LIMIT 12";
     final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 0);

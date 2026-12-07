@@ -3,6 +3,7 @@
     <color name="brand_blue">#6750A4</color>
     <color name="brand_cyan">#00A67E</color>
     <color name="brand_navy">#17152B</color>
+    <color name="icon_tile_tint">#146750A4</color>
     <color name="outline_soft">#E4E8F0</color>
     <color name="surface_card">#FFFFFF</color>
     <color name="text_primary">#172033</color>

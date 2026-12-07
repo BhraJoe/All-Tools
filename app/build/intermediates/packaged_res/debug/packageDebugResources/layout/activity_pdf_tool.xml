@@ -9,6 +9,9 @@
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
+        android:paddingStart="@dimen/spacing_small"
+        android:paddingEnd="@dimen/spacing_small"
+        app:titleTextAppearance="@style/TextAppearance.Material3.TitleMedium"
         app:navigationIcon="?attr/homeAsUpIndicator" />
 
     <ScrollView

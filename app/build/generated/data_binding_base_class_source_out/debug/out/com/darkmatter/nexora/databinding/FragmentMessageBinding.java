@@ -5,6 +5,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -17,7 +18,10 @@ import java.lang.String;
 
 public final class FragmentMessageBinding implements ViewBinding {
   @NonNull
-  private final LinearLayout rootView;
+  private final ScrollView rootView;
+
+  @NonNull
+  public final LinearLayout messageContent;
 
   @NonNull
   public final TextView messageDescription;
@@ -28,10 +32,11 @@ public final class FragmentMessageBinding implements ViewBinding {
   @NonNull
   public final TextView messageTitle;
 
-  private FragmentMessageBinding(@NonNull LinearLayout rootView,
+  private FragmentMessageBinding(@NonNull ScrollView rootView, @NonNull LinearLayout messageContent,
       @NonNull TextView messageDescription, @NonNull TextView messageIcon,
       @NonNull TextView messageTitle) {
     this.rootView = rootView;
+    this.messageContent = messageContent;
     this.messageDescription = messageDescription;
     this.messageIcon = messageIcon;
     this.messageTitle = messageTitle;
@@ -39,7 +44,7 @@ public final class FragmentMessageBinding implements ViewBinding {
 
   @Override
   @NonNull
-  public LinearLayout getRoot() {
+  public ScrollView getRoot() {
     return rootView;
   }
 
@@ -64,6 +69,12 @@ public final class FragmentMessageBinding implements ViewBinding {
     // This is done to optimize the compiled bytecode for size and performance.
     int id;
     missingId: {
+      id = R.id.message_content;
+      LinearLayout messageContent = ViewBindings.findChildViewById(rootView, id);
+      if (messageContent == null) {
+        break missingId;
+      }
+
       id = R.id.message_description;
       TextView messageDescription = ViewBindings.findChildViewById(rootView, id);
       if (messageDescription == null) {
@@ -82,8 +93,8 @@ public final class FragmentMessageBinding implements ViewBinding {
         break missingId;
       }
 
-      return new FragmentMessageBinding((LinearLayout) rootView, messageDescription, messageIcon,
-          messageTitle);
+      return new FragmentMessageBinding((ScrollView) rootView, messageContent, messageDescription,
+          messageIcon, messageTitle);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));
