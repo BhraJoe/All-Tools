@@ -1,0 +1,32 @@
+<variant
+    name="debug"
+    package="com.darkmatter.nexora"
+    minSdkVersion="24"
+    targetSdkVersion="35"
+    debuggable="true"
+    mergedManifest="build\intermediates\merged_manifest\debug\processDebugMainManifest\AndroidManifest.xml"
+    partialResultsDir="build\intermediates\android_test_lint_partial_results\debug\lintAnalyzeDebugAndroidTest\out"
+    desugaredMethodsFiles="C:\Users\User\.gradle\caches\8.10.2\transforms\a9ef5015691cf27a5f09a72c81bbc85d\transformed\desugar_jdk_libs_configuration-2.1.5-desugar-lint.txt;C:\Users\User\.gradle\caches\8.10.2\transforms\1a78e6844d1056439055af60e02bd8ee\transformed\D8BackportedDesugaredMethods.txt">
+  <buildFeatures
+      coreLibraryDesugaring="true"
+      viewBinding="true"
+      namespacing="REQUIRED"/>
+  <sourceProviders>
+  </sourceProviders>
+  <testSourceProviders>
+    <sourceProvider
+        manifests="src\androidTest\AndroidManifest.xml"
+        javaDirectories="src\androidTest\java;src\androidTestDebug\java;src\androidTest\kotlin;src\androidTestDebug\kotlin"
+        resDirectories="src\androidTest\res;src\androidTestDebug\res"
+        assetsDirectories="src\androidTest\assets;src\androidTestDebug\assets"
+        androidTest="true"/>
+  </testSourceProviders>
+  <testFixturesSourceProviders>
+  </testFixturesSourceProviders>
+  <artifact
+      type="INSTRUMENTATION_TEST"
+      applicationId="com.darkmatter.nexora.test"
+      generatedResourceFolders="build\generated\res\resValues\androidTest\debug"
+      desugaredMethodsFiles="C:\Users\User\.gradle\caches\8.10.2\transforms\a9ef5015691cf27a5f09a72c81bbc85d\transformed\desugar_jdk_libs_configuration-2.1.5-desugar-lint.txt;C:\Users\User\.gradle\caches\8.10.2\transforms\1a78e6844d1056439055af60e02bd8ee\transformed\D8BackportedDesugaredMethods.txt">
+  </artifact>
+</variant>

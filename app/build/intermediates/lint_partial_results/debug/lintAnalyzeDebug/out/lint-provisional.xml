@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<incidents format="6" by="lint 8.8.0" type="conditional_incidents">
+
+    <incident
+        id="NewApi"
+        severity="error"
+        message="">
+        <fix-data minSdk="ffffffffff800000" requiresApi="fffffffffe000000"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ToolActivity.java"
+            line="421"
+            column="34"
+            startOffset="17939"
+            endLine="421"
+            endColumn="39"
+            endOffset="17944"/>
+        <map>
+            <entry
+                name="message"
+                string="Implicit cast from `LocalDate` to `ChronoLocalDate` requires API level 26 (current min is %1$s)"/>
+            <api-levels id="minSdk"
+                value="ffffffffff800000"/>
+            <entry
+                name="owner"
+                string="java.time.LocalDate"/>
+            <api-levels id="requiresApi"
+                value="fffffffffe000000"/>
+        </map>
+    </incident>
+
+    <incident
+        id="NewApi"
+        severity="error"
+        message="">
+        <fix-data minSdk="ffffffffff800000" requiresApi="fffffffffe000000"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ToolActivity.java"
+            line="422"
+            column="55"
+            startOffset="18039"
+            endLine="422"
+            endColumn="59"
+            endOffset="18043"/>
+        <map>
+            <entry
+                name="message"
+                string="Implicit cast from `LocalDate` to `Temporal` requires API level 26 (current min is %1$s)"/>
+            <api-levels id="minSdk"
+                value="ffffffffff800000"/>
+            <entry
+                name="owner"
+                string="java.time.LocalDate"/>
+            <api-levels id="requiresApi"
+                value="fffffffffe000000"/>
+        </map>
+    </incident>
+
+    <incident
+        id="NewApi"
+        severity="error"
+        message="">
+        <fix-data minSdk="ffffffffff800000" requiresApi="fffffffffe000000"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ToolActivity.java"
+            line="422"
+            column="61"
+            startOffset="18045"
+            endLine="422"
+            endColumn="66"
+            endOffset="18050"/>
+        <map>
+            <entry
+                name="message"
+                string="Implicit cast from `LocalDate` to `Temporal` requires API level 26 (current min is %1$s)"/>
+            <api-levels id="minSdk"
+                value="ffffffffff800000"/>
+            <entry
+                name="owner"
+                string="java.time.LocalDate"/>
+            <api-levels id="requiresApi"
+                value="fffffffffe000000"/>
+        </map>
+    </incident>
+
+    <incident
+        id="NewApi"
+        severity="error"
+        message="">
+        <fix-data minSdk="ffffffffff800000" requiresApi="fffffffffe000000"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ToolActivity.java"
+            line="423"
+            column="53"
+            startOffset="18105"
+            endLine="423"
+            endColumn="74"
+            endOffset="18126"/>
+        <map>
+            <entry
+                name="message"
+                string="Implicit cast from `LocalDate` to `Temporal` requires API level 26 (current min is %1$s)"/>
+            <api-levels id="minSdk"
+                value="ffffffffff800000"/>
+            <entry
+                name="owner"
+                string="java.time.LocalDate"/>
+            <api-levels id="requiresApi"
+                value="fffffffffe000000"/>
+        </map>
+    </incident>
+
+    <incident
+        id="NewApi"
+        severity="error"
+        message="">
+        <fix-data minSdk="ffffffffff800000" requiresApi="fffffffffe000000"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ToolActivity.java"
+            line="423"
+            column="76"
+            startOffset="18128"
+            endLine="423"
+            endColumn="81"
+            endOffset="18133"/>
+        <map>
+            <entry
+                name="message"
+                string="Implicit cast from `LocalDate` to `Temporal` requires API level 26 (current min is %1$s)"/>
+            <api-levels id="minSdk"
+                value="ffffffffff800000"/>
+            <entry
+                name="owner"
+                string="java.time.LocalDate"/>
+            <api-levels id="requiresApi"
+                value="fffffffffe000000"/>
+        </map>
+    </incident>
+
+    <incident
+        id="NewApi"
+        severity="error"
+        message="">
+        <fix-data minSdk="ffffffffff800000" requiresApi="fffffffffe000000"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ToolActivity.java"
+            line="668"
+            column="62"
+            startOffset="29875"
+            endLine="668"
+            endColumn="63"
+            endOffset="29876"/>
+        <map>
+            <entry
+                name="message"
+                string="Implicit cast from `LocalDate` to `Temporal` requires API level 26 (current min is %1$s)"/>
+            <api-levels id="minSdk"
+                value="ffffffffff800000"/>
+            <entry
+                name="owner"
+                string="java.time.LocalDate"/>
+            <api-levels id="requiresApi"
+                value="fffffffffe000000"/>
+        </map>
+    </incident>
+
+    <incident
+        id="NewApi"
+        severity="error"
+        message="">
+        <fix-data minSdk="ffffffffff800000" requiresApi="fffffffffe000000"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ToolActivity.java"
+            line="668"
+            column="65"
+            startOffset="29878"
+            endLine="668"
+            endColumn="66"
+            endOffset="29879"/>
+        <map>
+            <entry
+                name="message"
+                string="Implicit cast from `LocalDate` to `Temporal` requires API level 26 (current min is %1$s)"/>
+            <api-levels id="minSdk"
+                value="ffffffffff800000"/>
+            <entry
+                name="owner"
+                string="java.time.LocalDate"/>
+            <api-levels id="requiresApi"
+                value="fffffffffe000000"/>
+        </map>
+    </incident>
+
+    <incident
+        id="VectorRaster"
+        severity="warning"
+        message="">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/drawable/ic_launcher.xml"
+            line="2"
+            column="30"
+            startOffset="200"
+            endLine="2"
+            endColumn="47"
+            endOffset="217"/>
+        <map>
+            <entry
+                name="containsFillType"
+                boolean="false"/>
+            <entry
+                name="containsGradient"
+                boolean="false"/>
+            <entry
+                name="folderVersion"
+                int="-1"/>
+            <entry
+                name="message"
+                string="Resource references will not work correctly in images generated for this vector icon for API &lt; %1$d; check generated icon to make sure it looks acceptable"/>
+        </map>
+    </incident>
+
+    <incident
+        id="VectorRaster"
+        severity="warning"
+        message="">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/drawable/ic_launcher.xml"
+            line="3"
+            column="30"
+            startOffset="290"
+            endLine="3"
+            endColumn="47"
+            endOffset="307"/>
+        <map>
+            <entry
+                name="containsFillType"
+                boolean="false"/>
+            <entry
+                name="containsGradient"
+                boolean="false"/>
+            <entry
+                name="folderVersion"
+                int="-1"/>
+            <entry
+                name="message"
+                string="Resource references will not work correctly in images generated for this vector icon for API &lt; %1$d; check generated icon to make sure it looks acceptable"/>
+        </map>
+    </incident>
+
+    <incident
+        id="VectorRaster"
+        severity="warning"
+        message="">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/drawable/ic_launcher.xml"
+            line="5"
+            column="30"
+            startOffset="508"
+            endLine="5"
+            endColumn="47"
+            endOffset="525"/>
+        <map>
+            <entry
+                name="containsFillType"
+                boolean="false"/>
+            <entry
+                name="containsGradient"
+                boolean="false"/>
+            <entry
+                name="folderVersion"
+                int="-1"/>
+            <entry
+                name="message"
+                string="Resource references will not work correctly in images generated for this vector icon for API &lt; %1$d; check generated icon to make sure it looks acceptable"/>
+        </map>
+    </incident>
+
+</incidents>

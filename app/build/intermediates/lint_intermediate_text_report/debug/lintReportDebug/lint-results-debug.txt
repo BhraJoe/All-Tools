@@ -1,0 +1,324 @@
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\ImageToolActivity.java:110: Warning: Implicitly using the default locale is a common source of bugs: Use toLowerCase(Locale) instead. For strings meant to be internal use Locale.ROOT, otherwise Locale.getDefault(). [DefaultLocale]
+                        && originalUri.toString().toLowerCase().endsWith(".png")
+                                                  ~~~~~~~~~~~
+
+   Explanation for issues of type "DefaultLocale":
+   Calling String#toLowerCase() or #toUpperCase() without specifying an
+   explicit locale is a common source of bugs. The reason for that is that
+   those methods will use the current locale on the user's device, and even
+   though the code appears to work correctly when you are developing the app,
+   it will fail in some locales. For example, in the Turkish locale, the
+   uppercase replacement for i is not I.
+
+   If you want the methods to just perform ASCII replacement, for example to
+   convert an enum name, call String#toUpperCase(Locale.ROOT) instead. If you
+   really want to use the current locale, call
+   String#toUpperCase(Locale.getDefault()) instead.
+
+   https://developer.android.com/reference/java/util/Locale.html#default_locale
+
+C:\Users\User\AndroidStudioProjects\All Tools\app\build.gradle:12: Warning: Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the android.os.Build.VERSION_CODES javadoc for details. [OldTargetApi]
+        targetSdk 35
+        ~~~~~~~~~~~~
+
+   Explanation for issues of type "OldTargetApi":
+   When your application or sdk runs on a version of Android that is more
+   recent than your targetSdkVersion specifies that it has been tested with,
+   various compatibility modes kick in. This ensures that your application
+   continues to work, but it may look out of place. For example, if the
+   targetSdkVersion is less than 14, your app may get an option button in the
+   UI.
+
+   To fix this issue, set the targetSdkVersion to the highest available value.
+   Then test your app to make sure everything works correctly. You may want to
+   consult the compatibility notes to see what changes apply to each version
+   you are adding support for:
+   https://developer.android.com/reference/android/os/Build.VERSION_CODES.html
+   as well as follow this guide:
+   https://developer.android.com/distribute/best-practices/develop/target-sdk.
+   html
+
+   https://developer.android.com/distribute/best-practices/develop/target-sdk.html
+
+C:\Users\User\AndroidStudioProjects\All Tools\app\build.gradle:30: Warning: A newer version of androidx.appcompat:appcompat than 1.7.1 is available: 1.8.0 [GradleDependency]
+    implementation 'androidx.appcompat:appcompat:1.7.1'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\build.gradle:31: Warning: A newer version of androidx.fragment:fragment than 1.6.2 is available: 1.9.1 [GradleDependency]
+    implementation 'androidx.fragment:fragment:1.6.2'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\build.gradle:32: Warning: A newer version of androidx.activity:activity than 1.10.1 is available: 1.13.0 [GradleDependency]
+    implementation 'androidx.activity:activity:1.10.1'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\build.gradle:33: Warning: A newer version of androidx.constraintlayout:constraintlayout than 2.2.1 is available: 2.2.2 [GradleDependency]
+    implementation 'androidx.constraintlayout:constraintlayout:2.2.1'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\build.gradle:34: Warning: A newer version of com.google.android.material:material than 1.13.0 is available: 1.14.0 [GradleDependency]
+    implementation 'com.google.android.material:material:1.13.0'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\build.gradle:35: Warning: A newer version of androidx.room:room-runtime than 2.6.1 is available: 2.8.5 [GradleDependency]
+    implementation 'androidx.room:room-runtime:2.6.1'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\build.gradle:36: Warning: A newer version of androidx.room:room-compiler than 2.6.1 is available: 2.8.5 [GradleDependency]
+    annotationProcessor 'androidx.room:room-compiler:2.6.1'
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "GradleDependency":
+   This detector looks for usages of libraries where the version you are using
+   is not the current stable release. Using older versions is fine, and there
+   are cases where you deliberately want to stick with an older version.
+   However, you may simply not be aware that a more recent version is
+   available, and that is what this lint check helps find.
+
+C:\Users\User\.gradle\caches\modules-2\files-2.1\org.bouncycastle\bcpkix-jdk15to18\1.72\32faf4d74dbc333fb3a7a6c80c30417cf888fc7a\bcpkix-jdk15to18-1.72.jar: Warning: checkClientTrusted is empty, which could cause insecure network traffic due to trusting arbitrary TLS/SSL certificates presented by peers [TrustAllX509TrustManager]
+C:\Users\User\.gradle\caches\modules-2\files-2.1\org.bouncycastle\bcpkix-jdk15to18\1.72\32faf4d74dbc333fb3a7a6c80c30417cf888fc7a\bcpkix-jdk15to18-1.72.jar: Warning: checkClientTrusted is empty, which could cause insecure network traffic due to trusting arbitrary TLS/SSL certificates presented by peers [TrustAllX509TrustManager]
+C:\Users\User\.gradle\caches\modules-2\files-2.1\org.bouncycastle\bcpkix-jdk15to18\1.72\32faf4d74dbc333fb3a7a6c80c30417cf888fc7a\bcpkix-jdk15to18-1.72.jar: Warning: checkServerTrusted is empty, which could cause insecure network traffic due to trusting arbitrary TLS/SSL certificates presented by peers [TrustAllX509TrustManager]
+
+   Explanation for issues of type "TrustAllX509TrustManager":
+   This check looks for X509TrustManager implementations whose
+   checkServerTrusted or checkClientTrusted methods do nothing (thus trusting
+   any certificate chain) which could result in insecure network traffic
+   caused by trusting arbitrary TLS/SSL certificates presented by peers.
+
+   https://goo.gle/TrustAllX509TrustManager
+
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\res\values\strings.xml:17: Warning: The resource R.string.explore_description appears to be unused [UnusedResources]
+    <string name="explore_description">Utilities are being added in focused, tested releases. Search categories from Home to find what you need as each collection becomes available.</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UnusedResources":
+   Unused resources make applications larger and slow down builds.
+
+
+   The unused resource check can ignore tests. If you want to include
+   resources that are only referenced from tests, consider packaging them in a
+   test source set instead.
+
+   You can include test sources in the unused resource check by setting the
+   system property lint.unused-resources.include-tests =true, and to exclude
+   them (usually for performance reasons), use
+   lint.unused-resources.exclude-tests =true.
+   ,
+
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\ToolActivity.java:702: Warning: Prefer "SHOW_AS_ACTION_IF_ROOM" instead of "SHOW_AS_ACTION_ALWAYS" [AlwaysShowAction]
+                .setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
+                                          ~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "AlwaysShowAction":
+   Using showAsAction="always" in menu XML, or MenuItem.SHOW_AS_ACTION_ALWAYS
+   in Java code is usually a deviation from the user interface style guide.Use
+   ifRoom or the corresponding MenuItem.SHOW_AS_ACTION_IF_ROOM instead.
+
+   If always is used sparingly there are usually no problems and behavior is
+   roughly equivalent to ifRoom but with preference over other ifRoom items.
+   Using it more than twice in the same menu is a bad idea.
+
+   This check looks for menu XML files that contain more than two always
+   actions, or some always actions and no ifRoom actions. In Java code, it
+   looks for projects that contain references to
+   MenuItem.SHOW_AS_ACTION_ALWAYS and no references to
+   MenuItem.SHOW_AS_ACTION_IF_ROOM.
+
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\fragments\ExploreFragment.java:23: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        binding.messageDescription.setText("35 focused tools across PDF, Image, QR, Text, Security, Calculators and Productivity.");
+                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\fragments\FavoritesFragment.java:35: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                binding.messageTitle.setText("Favourite tools");
+                                             ~~~~~~~~~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\fragments\FavoritesFragment.java:36: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+                binding.messageDescription.setText(favourites.size() + " saved");
+                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\fragments\FavoritesFragment.java:36: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                binding.messageDescription.setText(favourites.size() + " saved");
+                                                                       ~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\fragments\HistoryFragment.java:36: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                binding.messageTitle.setText("Recently used");
+                                             ~~~~~~~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\fragments\HistoryFragment.java:37: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+                binding.messageDescription.setText(recents.size() + " tools available");
+                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\fragments\HistoryFragment.java:37: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                binding.messageDescription.setText(recents.size() + " tools available");
+                                                                    ~~~~~~~~~~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\ImageToolActivity.java:67: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        select.setText("Select image");
+                       ~~~~~~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\ImageToolActivity.java:92: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        details.setText("Select an image to begin");
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\ImageToolActivity.java:97: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            qualityLabel.setText("Quality: 75%");
+                                 ~~~~~~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\ImageToolActivity.java:105: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+                    qualityLabel.setText("Quality: " + (int) value + "%"));
+                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\ImageToolActivity.java:105: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                    qualityLabel.setText("Quality: " + (int) value + "%"));
+                                         ~~~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\ImageToolActivity.java:120: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+                details.setText("Original: " + humanSize(originalBytes)
+                                ^
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\ImageToolActivity.java:120: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                details.setText("Original: " + humanSize(originalBytes)
+                                ~~~~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\ImageToolActivity.java:135: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+                    details.setText(width + " × " + height + " pixels");
+                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\ImageToolActivity.java:135: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                    details.setText(width + " × " + height + " pixels");
+                                                             ~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\ImageToolActivity.java:160: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+                details.setText("Converted to " + selected);
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\ImageToolActivity.java:160: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                details.setText("Converted to " + selected);
+                                ~~~~~~~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\ImageToolActivity.java:165: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+                details.setText(original.getWidth() + " × " + original.getHeight() + " pixels"
+                                ^
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\ImageToolActivity.java:165: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                details.setText(original.getWidth() + " × " + original.getHeight() + " pixels"
+                                                                                     ~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\ImageToolActivity.java:181: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+                details.setText(processed.getWidth() + " × " + processed.getHeight() + " pixels");
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\ImageToolActivity.java:181: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                details.setText(processed.getWidth() + " × " + processed.getHeight() + " pixels");
+                                                                                       ~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\ImageToolActivity.java:226: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            details.setText(original.getWidth() + " × " + original.getHeight() + " pixels"
+                            ^
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\ImageToolActivity.java:226: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            details.setText(original.getWidth() + " × " + original.getHeight() + " pixels"
+                                                                                 ~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\PdfToolActivity.java:73: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+                status.setText("Selected: " + safeName(uri));
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\PdfToolActivity.java:73: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                status.setText("Selected: " + safeName(uri));
+                               ~~~~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\PdfToolActivity.java:92: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        status.setText("No file selected");
+                       ~~~~~~~~~~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\PdfToolActivity.java:175: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            status.setText("Preview: page 1 of " + countPdfPages(file));
+                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\PdfToolActivity.java:175: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            status.setText("Preview: page 1 of " + countPdfPages(file));
+                           ~~~~~~~~~~~~~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\PdfToolActivity.java:197: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            status.setText("Merged PDF ready");
+                           ~~~~~~~~~~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\PdfToolActivity.java:218: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            status.setText(pages + " PDF pages created");
+                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\PdfToolActivity.java:218: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            status.setText(pages + " PDF pages created");
+                                   ~~~~~~~~~~~~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\PdfToolActivity.java:244: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            status.setText("Extracted PDF ready");
+                           ~~~~~~~~~~~~~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\PdfToolActivity.java:289: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            status.setText(rendererCount(uris.size()) + " PNG images ready");
+                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\PdfToolActivity.java:289: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            status.setText(rendererCount(uris.size()) + " PNG images ready");
+                                                        ~~~~~~~~~~~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\PdfToolActivity.java:318: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            status.setText("PDF ready");
+                           ~~~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\ToolActivity.java:218: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+                output.setText("Words: " + words + "\nCharacters: " + text.length() + "\nLines: " + lines);
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\ToolActivity.java:218: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                output.setText("Words: " + words + "\nCharacters: " + text.length() + "\nLines: " + lines);
+                               ~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\ToolActivity.java:231: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+                output.setText("Characters: " + text.length()
+                               ^
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\ToolActivity.java:231: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                output.setText("Characters: " + text.length()
+                               ~~~~~~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\ToolActivity.java:294: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        input(length).setText("16");
+                              ~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\ToolActivity.java:297: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        upper.setText("Uppercase A-Z");
+                      ~~~~~~~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\ToolActivity.java:300: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        lower.setText("Lowercase a-z");
+                      ~~~~~~~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\ToolActivity.java:303: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        numbers.setText("Numbers 0-9");
+                        ~~~~~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\ToolActivity.java:306: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        symbols.setText("Symbols");
+                        ~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\ToolActivity.java:349: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+                output.setText("Strength: " + label + " (" + password.length() + " characters)");
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\ToolActivity.java:349: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                output.setText("Strength: " + label + " (" + password.length() + " characters)");
+                               ~~~~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\ToolActivity.java:349: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                output.setText("Strength: " + label + " (" + password.length() + " characters)");
+                                                                                 ~~~~~~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\ToolActivity.java:361: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        input(maximum).setText("100");
+                               ~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\ToolActivity.java:389: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                output.setText("Error");
+                               ~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\ToolActivity.java:395: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            output.setText("Result");
+                           ~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\ToolActivity.java:424: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+                output.setText(years + " years, " + days + " days");
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\ToolActivity.java:424: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                output.setText(years + " years, " + days + " days");
+                                       ~~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\ToolActivity.java:424: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                output.setText(years + " years, " + days + " days");
+                                                           ~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\ToolActivity.java:440: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+                output.setText(format(bmi) + " · " + category);
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\ToolActivity.java:455: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+                output.setText("Final: " + format(finalPrice) + "\nSavings: " + format(original - finalPrice));
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\ToolActivity.java:455: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                output.setText("Final: " + format(finalPrice) + "\nSavings: " + format(original - finalPrice));
+                               ~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\ToolActivity.java:488: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+                output.setText(format(convertUnit(input, categoryIndex, from, to)) + " " + to);
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\ToolActivity.java:549: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                output.setText("QR code ready");
+                               ~~~~~~~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\ToolActivity.java:625: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            time.setText("00:00.0");
+                         ~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\ToolActivity.java:632: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        input(seconds).setText("60");
+                               ~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\ToolActivity.java:669: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+                output.setText(days + " days");
+                               ~~~~~~~~~~~~~~
+C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\java\com\darkmatter\nexora\activities\ToolActivity.java:669: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                output.setText(days + " days");
+                                      ~~~~~~~
+
+   Explanation for issues of type "SetTextI18n":
+   When calling TextView#setText
+   * Never call Number#toString() to format numbers; it will not handle
+   fraction separators and locale-specific digits properly. Consider using
+   String#format with proper format specifications (%d or %f) instead.
+   * Do not pass a string literal (e.g. "Hello") to display text. Hardcoded
+   text can not be properly translated to other languages. Consider using
+   Android resource strings instead.
+   * Do not build messages by concatenating text chunks. Such messages can not
+   be properly translated.
+
+   https://developer.android.com/guide/topics/resources/localization.html
+
+0 errors, 77 warnings

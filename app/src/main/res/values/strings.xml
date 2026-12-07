@@ -1,0 +1,31 @@
+<resources>
+    <string name="app_name">All Tools – Smart Utility Hub</string>
+    <string name="app_short_name">ALL TOOLS</string>
+    <string name="developer_name">DarkMatter</string>
+    <string name="app_version">1.0.0</string>
+    <string name="title_home">Home</string>
+    <string name="title_explore">Explore</string>
+    <string name="title_favorites">Favorites</string>
+    <string name="title_history">History</string>
+    <string name="title_settings">Settings</string>
+    <string name="home_greeting">Everything, in reach.</string>
+    <string name="home_tagline">Everything useful. One place.</string>
+    <string name="search_categories">Search utility categories</string>
+    <string name="categories_heading">Explore by category</string>
+    <string name="no_categories_found">No categories match your search.</string>
+    <string name="explore_title">Your toolkit is taking shape</string>
+    <string name="explore_description">Utilities are being added in focused, tested releases. Search categories from Home to find what you need as each collection becomes available.</string>
+    <string name="favorites_empty_title">Your favorites live here</string>
+    <string name="favorites_empty_description">Favorite a tool to keep it close. Your saved tools will appear here.</string>
+    <string name="history_empty_title">A fresh start</string>
+    <string name="history_empty_description">Tools you use will appear here for quick access.</string>
+    <string name="dark_theme">Dark theme</string>
+    <string name="dark_theme_description">Use a darker appearance across the app</string>
+    <string name="version_format">All Tools · Version %1$s</string>
+    <string name="clear_history">Clear tool history</string>
+    <string name="clear_search_history">Clear search history</string>
+    <string name="share_app">Share All Tools</string>
+    <string name="rate_app">Rate All Tools</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="terms_and_conditions">Terms and conditions</string>
+</resources>

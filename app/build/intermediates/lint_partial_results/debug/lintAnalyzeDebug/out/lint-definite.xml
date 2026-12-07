@@ -1,0 +1,1097 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<incidents format="6" by="lint 8.8.0" type="incidents">
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ImageToolActivity.java"
+            line="110"
+            column="51"
+            startOffset="4358"
+            endLine="110"
+            endColumn="62"
+            endOffset="4369"/>
+    </incident>
+
+    <incident
+        id="OldTargetApi"
+        severity="warning"
+        message="Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the `android.os.Build.VERSION_CODES` javadoc for details.">
+        <fix-replace
+            description="Update targetSdkVersion to 36"
+            oldString="35"
+            replacement="36"
+            priority="0"/>
+        <location
+            file="${:app*projectDir}/build.gradle"
+            line="12"
+            column="9"
+            startOffset="216"
+            endLine="12"
+            endColumn="21"
+            endOffset="228"/>
+    </incident>
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of androidx.appcompat:appcompat than 1.7.1 is available: 1.8.0">
+        <fix-replace
+            description="Change to 1.8.0"
+            family="Update versions"
+            oldString="1.7.1"
+            replacement="1.8.0"
+            priority="0"/>
+        <location
+            file="${:app*projectDir}/build.gradle"
+            line="30"
+            column="20"
+            startOffset="640"
+            endLine="30"
+            endColumn="56"
+            endOffset="676"/>
+    </incident>
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of androidx.fragment:fragment than 1.6.2 is available: 1.9.1">
+        <fix-replace
+            description="Change to 1.9.1"
+            family="Update versions"
+            oldString="1.6.2"
+            replacement="1.9.1"
+            priority="0"/>
+        <location
+            file="${:app*projectDir}/build.gradle"
+            line="31"
+            column="20"
+            startOffset="697"
+            endLine="31"
+            endColumn="54"
+            endOffset="731"/>
+    </incident>
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of androidx.activity:activity than 1.10.1 is available: 1.13.0">
+        <fix-replace
+            description="Change to 1.13.0"
+            family="Update versions"
+            oldString="1.10.1"
+            replacement="1.13.0"
+            priority="0"/>
+        <location
+            file="${:app*projectDir}/build.gradle"
+            line="32"
+            column="20"
+            startOffset="752"
+            endLine="32"
+            endColumn="55"
+            endOffset="787"/>
+    </incident>
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of androidx.constraintlayout:constraintlayout than 2.2.1 is available: 2.2.2">
+        <fix-replace
+            description="Change to 2.2.2"
+            family="Update versions"
+            oldString="2.2.1"
+            replacement="2.2.2"
+            priority="0"/>
+        <location
+            file="${:app*projectDir}/build.gradle"
+            line="33"
+            column="20"
+            startOffset="808"
+            endLine="33"
+            endColumn="70"
+            endOffset="858"/>
+    </incident>
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of com.google.android.material:material than 1.13.0 is available: 1.14.0">
+        <fix-replace
+            description="Change to 1.14.0"
+            family="Update versions"
+            oldString="1.13.0"
+            replacement="1.14.0"
+            priority="0"/>
+        <location
+            file="${:app*projectDir}/build.gradle"
+            line="34"
+            column="20"
+            startOffset="879"
+            endLine="34"
+            endColumn="65"
+            endOffset="924"/>
+    </incident>
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of androidx.room:room-runtime than 2.6.1 is available: 2.8.5">
+        <fix-replace
+            description="Change to 2.8.5"
+            family="Update versions"
+            oldString="2.6.1"
+            replacement="2.8.5"
+            priority="0"/>
+        <location
+            file="${:app*projectDir}/build.gradle"
+            line="35"
+            column="20"
+            startOffset="945"
+            endLine="35"
+            endColumn="54"
+            endOffset="979"/>
+    </incident>
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of androidx.room:room-compiler than 2.6.1 is available: 2.8.5">
+        <fix-replace
+            description="Change to 2.8.5"
+            family="Update versions"
+            oldString="2.6.1"
+            replacement="2.8.5"
+            priority="0"/>
+        <location
+            file="${:app*projectDir}/build.gradle"
+            line="36"
+            column="25"
+            startOffset="1005"
+            endLine="36"
+            endColumn="60"
+            endOffset="1040"/>
+    </incident>
+
+    <incident
+        id="TrustAllX509TrustManager"
+        severity="warning"
+        message="`checkClientTrusted` is empty, which could cause insecure network traffic due to trusting arbitrary TLS/SSL certificates presented by peers">
+        <location
+            file="$GRADLE_USER_HOME/caches/modules-2/files-2.1/org.bouncycastle/bcpkix-jdk15to18/1.72/32faf4d74dbc333fb3a7a6c80c30417cf888fc7a/bcpkix-jdk15to18-1.72.jar"/>
+    </incident>
+
+    <incident
+        id="TrustAllX509TrustManager"
+        severity="warning"
+        message="`checkClientTrusted` is empty, which could cause insecure network traffic due to trusting arbitrary TLS/SSL certificates presented by peers">
+        <location
+            file="$GRADLE_USER_HOME/caches/modules-2/files-2.1/org.bouncycastle/bcpkix-jdk15to18/1.72/32faf4d74dbc333fb3a7a6c80c30417cf888fc7a/bcpkix-jdk15to18-1.72.jar"/>
+    </incident>
+
+    <incident
+        id="TrustAllX509TrustManager"
+        severity="warning"
+        message="`checkServerTrusted` is empty, which could cause insecure network traffic due to trusting arbitrary TLS/SSL certificates presented by peers">
+        <location
+            file="$GRADLE_USER_HOME/caches/modules-2/files-2.1/org.bouncycastle/bcpkix-jdk15to18/1.72/32faf4d74dbc333fb3a7a6c80c30417cf888fc7a/bcpkix-jdk15to18-1.72.jar"/>
+    </incident>
+
+    <incident
+        id="AlwaysShowAction"
+        severity="warning"
+        message="Prefer &quot;`SHOW_AS_ACTION_IF_ROOM`&quot; instead of &quot;`SHOW_AS_ACTION_ALWAYS`&quot;">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ToolActivity.java"
+            line="702"
+            column="43"
+            startOffset="31135"
+            endLine="702"
+            endColumn="64"
+            endOffset="31156"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/fragments/ExploreFragment.java"
+            line="23"
+            column="44"
+            startOffset="859"
+            endLine="23"
+            endColumn="131"
+            endOffset="946"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/fragments/FavoritesFragment.java"
+            line="35"
+            column="46"
+            startOffset="1519"
+            endLine="35"
+            endColumn="63"
+            endOffset="1536"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/fragments/FavoritesFragment.java"
+            line="36"
+            column="52"
+            startOffset="1590"
+            endLine="36"
+            endColumn="80"
+            endOffset="1618"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/fragments/FavoritesFragment.java"
+            line="36"
+            column="72"
+            startOffset="1610"
+            endLine="36"
+            endColumn="80"
+            endOffset="1618"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/fragments/HistoryFragment.java"
+            line="36"
+            column="46"
+            startOffset="1542"
+            endLine="36"
+            endColumn="61"
+            endOffset="1557"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/fragments/HistoryFragment.java"
+            line="37"
+            column="52"
+            startOffset="1611"
+            endLine="37"
+            endColumn="87"
+            endOffset="1646"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/fragments/HistoryFragment.java"
+            line="37"
+            column="69"
+            startOffset="1628"
+            endLine="37"
+            endColumn="87"
+            endOffset="1646"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ImageToolActivity.java"
+            line="67"
+            column="24"
+            startOffset="2509"
+            endLine="67"
+            endColumn="38"
+            endOffset="2523"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ImageToolActivity.java"
+            line="92"
+            column="25"
+            startOffset="3393"
+            endLine="92"
+            endColumn="51"
+            endOffset="3419"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ImageToolActivity.java"
+            line="97"
+            column="34"
+            startOffset="3611"
+            endLine="97"
+            endColumn="48"
+            endOffset="3625"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ImageToolActivity.java"
+            line="105"
+            column="42"
+            startOffset="3999"
+            endLine="105"
+            endColumn="73"
+            endOffset="4030"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ImageToolActivity.java"
+            line="105"
+            column="42"
+            startOffset="3999"
+            endLine="105"
+            endColumn="53"
+            endOffset="4010"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ImageToolActivity.java"
+            line="120"
+            column="33"
+            startOffset="5018"
+            endLine="122"
+            endColumn="94"
+            endOffset="5215"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ImageToolActivity.java"
+            line="120"
+            column="33"
+            startOffset="5018"
+            endLine="120"
+            endColumn="45"
+            endOffset="5030"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ImageToolActivity.java"
+            line="135"
+            column="37"
+            startOffset="6032"
+            endLine="135"
+            endColumn="71"
+            endOffset="6066"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ImageToolActivity.java"
+            line="135"
+            column="62"
+            startOffset="6057"
+            endLine="135"
+            endColumn="71"
+            endOffset="6066"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ImageToolActivity.java"
+            line="160"
+            column="33"
+            startOffset="7460"
+            endLine="160"
+            endColumn="59"
+            endOffset="7486"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ImageToolActivity.java"
+            line="160"
+            column="33"
+            startOffset="7460"
+            endLine="160"
+            endColumn="48"
+            endOffset="7475"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ImageToolActivity.java"
+            line="165"
+            column="33"
+            startOffset="7730"
+            endLine="166"
+            endColumn="107"
+            endOffset="7899"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ImageToolActivity.java"
+            line="165"
+            column="86"
+            startOffset="7783"
+            endLine="165"
+            endColumn="95"
+            endOffset="7792"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ImageToolActivity.java"
+            line="181"
+            column="33"
+            startOffset="8750"
+            endLine="181"
+            endColumn="97"
+            endOffset="8814"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ImageToolActivity.java"
+            line="181"
+            column="88"
+            startOffset="8805"
+            endLine="181"
+            endColumn="97"
+            endOffset="8814"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ImageToolActivity.java"
+            line="226"
+            column="29"
+            startOffset="10751"
+            endLine="227"
+            endColumn="73"
+            endOffset="10886"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ImageToolActivity.java"
+            line="226"
+            column="82"
+            startOffset="10804"
+            endLine="226"
+            endColumn="91"
+            endOffset="10813"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/PdfToolActivity.java"
+            line="73"
+            column="32"
+            startOffset="2973"
+            endLine="73"
+            endColumn="60"
+            endOffset="3001"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/PdfToolActivity.java"
+            line="73"
+            column="32"
+            startOffset="2973"
+            endLine="73"
+            endColumn="44"
+            endOffset="2985"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/PdfToolActivity.java"
+            line="92"
+            column="24"
+            startOffset="3857"
+            endLine="92"
+            endColumn="42"
+            endOffset="3875"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/PdfToolActivity.java"
+            line="175"
+            column="28"
+            startOffset="7806"
+            endLine="175"
+            endColumn="71"
+            endOffset="7849"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/PdfToolActivity.java"
+            line="175"
+            column="28"
+            startOffset="7806"
+            endLine="175"
+            endColumn="49"
+            endOffset="7827"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/PdfToolActivity.java"
+            line="197"
+            column="28"
+            startOffset="8769"
+            endLine="197"
+            endColumn="46"
+            endOffset="8787"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/PdfToolActivity.java"
+            line="218"
+            column="28"
+            startOffset="9678"
+            endLine="218"
+            endColumn="56"
+            endOffset="9706"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/PdfToolActivity.java"
+            line="218"
+            column="36"
+            startOffset="9686"
+            endLine="218"
+            endColumn="56"
+            endOffset="9706"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/PdfToolActivity.java"
+            line="244"
+            column="28"
+            startOffset="10948"
+            endLine="244"
+            endColumn="49"
+            endOffset="10969"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/PdfToolActivity.java"
+            line="289"
+            column="28"
+            startOffset="13090"
+            endLine="289"
+            endColumn="76"
+            endOffset="13138"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/PdfToolActivity.java"
+            line="289"
+            column="57"
+            startOffset="13119"
+            endLine="289"
+            endColumn="76"
+            endOffset="13138"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/PdfToolActivity.java"
+            line="318"
+            column="28"
+            startOffset="14581"
+            endLine="318"
+            endColumn="39"
+            endOffset="14592"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ToolActivity.java"
+            line="218"
+            column="32"
+            startOffset="8061"
+            endLine="218"
+            endColumn="106"
+            endOffset="8135"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ToolActivity.java"
+            line="218"
+            column="32"
+            startOffset="8061"
+            endLine="218"
+            endColumn="41"
+            endOffset="8070"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ToolActivity.java"
+            line="231"
+            column="32"
+            startOffset="8767"
+            endLine="232"
+            endColumn="85"
+            endOffset="8882"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ToolActivity.java"
+            line="231"
+            column="32"
+            startOffset="8767"
+            endLine="231"
+            endColumn="46"
+            endOffset="8781"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ToolActivity.java"
+            line="294"
+            column="31"
+            startOffset="11750"
+            endLine="294"
+            endColumn="35"
+            endOffset="11754"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ToolActivity.java"
+            line="297"
+            column="23"
+            startOffset="11889"
+            endLine="297"
+            endColumn="38"
+            endOffset="11904"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ToolActivity.java"
+            line="300"
+            column="23"
+            startOffset="12006"
+            endLine="300"
+            endColumn="38"
+            endOffset="12021"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ToolActivity.java"
+            line="303"
+            column="25"
+            startOffset="12127"
+            endLine="303"
+            endColumn="38"
+            endOffset="12140"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ToolActivity.java"
+            line="306"
+            column="25"
+            startOffset="12248"
+            endLine="306"
+            endColumn="34"
+            endOffset="12257"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ToolActivity.java"
+            line="349"
+            column="32"
+            startOffset="14736"
+            endLine="349"
+            endColumn="96"
+            endOffset="14800"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ToolActivity.java"
+            line="349"
+            column="32"
+            startOffset="14736"
+            endLine="349"
+            endColumn="44"
+            endOffset="14748"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ToolActivity.java"
+            line="349"
+            column="82"
+            startOffset="14786"
+            endLine="349"
+            endColumn="96"
+            endOffset="14800"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ToolActivity.java"
+            line="361"
+            column="32"
+            startOffset="15266"
+            endLine="361"
+            endColumn="37"
+            endOffset="15271"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ToolActivity.java"
+            line="389"
+            column="32"
+            startOffset="16628"
+            endLine="389"
+            endColumn="39"
+            endOffset="16635"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ToolActivity.java"
+            line="395"
+            column="28"
+            startOffset="16826"
+            endLine="395"
+            endColumn="36"
+            endOffset="16834"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ToolActivity.java"
+            line="424"
+            column="32"
+            startOffset="18167"
+            endLine="424"
+            endColumn="67"
+            endOffset="18202"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ToolActivity.java"
+            line="424"
+            column="40"
+            startOffset="18175"
+            endLine="424"
+            endColumn="50"
+            endOffset="18185"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ToolActivity.java"
+            line="424"
+            column="60"
+            startOffset="18195"
+            endLine="424"
+            endColumn="67"
+            endOffset="18202"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ToolActivity.java"
+            line="440"
+            column="32"
+            startOffset="19021"
+            endLine="440"
+            endColumn="62"
+            endOffset="19051"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ToolActivity.java"
+            line="455"
+            column="32"
+            startOffset="19800"
+            endLine="455"
+            endColumn="110"
+            endOffset="19878"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ToolActivity.java"
+            line="455"
+            column="32"
+            startOffset="19800"
+            endLine="455"
+            endColumn="41"
+            endOffset="19809"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ToolActivity.java"
+            line="488"
+            column="32"
+            startOffset="21911"
+            endLine="488"
+            endColumn="94"
+            endOffset="21973"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ToolActivity.java"
+            line="549"
+            column="32"
+            startOffset="24814"
+            endLine="549"
+            endColumn="47"
+            endOffset="24829"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ToolActivity.java"
+            line="625"
+            column="26"
+            startOffset="27965"
+            endLine="625"
+            endColumn="35"
+            endOffset="27974"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ToolActivity.java"
+            line="632"
+            column="32"
+            startOffset="28191"
+            endLine="632"
+            endColumn="36"
+            endOffset="28195"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ToolActivity.java"
+            line="669"
+            column="32"
+            startOffset="29914"
+            endLine="669"
+            endColumn="46"
+            endOffset="29928"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/darkmatter/nexora/activities/ToolActivity.java"
+            line="669"
+            column="39"
+            startOffset="29921"
+            endLine="669"
+            endColumn="46"
+            endOffset="29928"/>
+    </incident>
+
+</incidents>
