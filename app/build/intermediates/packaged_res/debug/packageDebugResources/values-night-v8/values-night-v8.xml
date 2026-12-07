@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="outline_soft">#30394A</color>
-    <color name="surface_card">#1C2330</color>
-    <color name="text_primary">#F3F5FA</color>
-    <color name="text_secondary">#AAB3C3</color>
+    <color name="outline_soft">#36333F</color>
+    <color name="surface_card">#1D1B26</color>
+    <color name="text_primary">#F6F1FF</color>
+    <color name="text_secondary">#BDB7CA</color>
 </resources>

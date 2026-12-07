@@ -4,7 +4,7 @@ package com.darkmatter.nexora.databinding;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -19,7 +19,7 @@ import java.lang.String;
 
 public final class FragmentSettingsBinding implements ViewBinding {
   @NonNull
-  private final LinearLayout rootView;
+  private final ScrollView rootView;
 
   @NonNull
   public final MaterialButton clearHistoryButton;
@@ -45,7 +45,7 @@ public final class FragmentSettingsBinding implements ViewBinding {
   @NonNull
   public final TextView versionText;
 
-  private FragmentSettingsBinding(@NonNull LinearLayout rootView,
+  private FragmentSettingsBinding(@NonNull ScrollView rootView,
       @NonNull MaterialButton clearHistoryButton, @NonNull MaterialButton clearSearchButton,
       @NonNull MaterialSwitch darkThemeSwitch, @NonNull MaterialButton privacyButton,
       @NonNull MaterialButton rateAppButton, @NonNull MaterialButton shareAppButton,
@@ -63,7 +63,7 @@ public final class FragmentSettingsBinding implements ViewBinding {
 
   @Override
   @NonNull
-  public LinearLayout getRoot() {
+  public ScrollView getRoot() {
     return rootView;
   }
 
@@ -136,7 +136,7 @@ public final class FragmentSettingsBinding implements ViewBinding {
         break missingId;
       }
 
-      return new FragmentSettingsBinding((LinearLayout) rootView, clearHistoryButton,
+      return new FragmentSettingsBinding((ScrollView) rootView, clearHistoryButton,
           clearSearchButton, darkThemeSwitch, privacyButton, rateAppButton, shareAppButton,
           termsButton, versionText);
     }

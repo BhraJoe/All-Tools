@@ -4,11 +4,11 @@ package com.darkmatter.nexora.databinding;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.gridlayout.widget.GridLayout;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.darkmatter.nexora.R;
@@ -22,7 +22,7 @@ public final class FragmentHomeBinding implements ViewBinding {
   private final ScrollView rootView;
 
   @NonNull
-  public final LinearLayout categoryContainer;
+  public final GridLayout categoryContainer;
 
   @NonNull
   public final TextView emptySearch;
@@ -33,7 +33,7 @@ public final class FragmentHomeBinding implements ViewBinding {
   @NonNull
   public final TextInputEditText searchInput;
 
-  private FragmentHomeBinding(@NonNull ScrollView rootView, @NonNull LinearLayout categoryContainer,
+  private FragmentHomeBinding(@NonNull ScrollView rootView, @NonNull GridLayout categoryContainer,
       @NonNull TextView emptySearch, @NonNull TextView homeGreeting,
       @NonNull TextInputEditText searchInput) {
     this.rootView = rootView;
@@ -71,7 +71,7 @@ public final class FragmentHomeBinding implements ViewBinding {
     int id;
     missingId: {
       id = R.id.category_container;
-      LinearLayout categoryContainer = ViewBindings.findChildViewById(rootView, id);
+      GridLayout categoryContainer = ViewBindings.findChildViewById(rootView, id);
       if (categoryContainer == null) {
         break missingId;
       }

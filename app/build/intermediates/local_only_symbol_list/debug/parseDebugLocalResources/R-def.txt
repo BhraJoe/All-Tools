@@ -10,6 +10,7 @@ color text_secondary
 dimen card_radius
 dimen card_stroke
 dimen empty_icon_size
+dimen hero_radius
 dimen icon_tile_size
 dimen spacing_large
 dimen spacing_medium
@@ -87,4 +88,5 @@ string title_home
 string title_settings
 string version_format
 style Theme.AllTools
+style Widget.AllTools.BottomNavActive
 xml file_paths

@@ -31,11 +31,12 @@ com.darkmatter.nexora.app-fragment-1.6.2-29 C:\Users\User\.gradle\caches\8.10.2\
 com.darkmatter.nexora.app-lifecycle-process-2.6.2-30 C:\Users\User\.gradle\caches\8.10.2\transforms\e101f66c24cb3ea1b813dc490d35386c\transformed\lifecycle-process-2.6.2\res
 com.darkmatter.nexora.app-lifecycle-viewmodel-savedstate-2.6.2-31 C:\Users\User\.gradle\caches\8.10.2\transforms\e456124217a2179bac265ea69875c342\transformed\lifecycle-viewmodel-savedstate-2.6.2\res
 com.darkmatter.nexora.app-profileinstaller-1.4.0-32 C:\Users\User\.gradle\caches\8.10.2\transforms\e5a9c310f54d51907fe1c44249e098cb\transformed\profileinstaller-1.4.0\res
-com.darkmatter.nexora.app-transition-1.5.0-33 C:\Users\User\.gradle\caches\8.10.2\transforms\edfcbd010a1ef2fbc58a571fe92d1c8c\transformed\transition-1.5.0\res
-com.darkmatter.nexora.app-pngs-34 C:\Users\User\AndroidStudioProjects\All Tools\app\build\generated\res\pngs\debug
-com.darkmatter.nexora.app-resValues-35 C:\Users\User\AndroidStudioProjects\All Tools\app\build\generated\res\resValues\debug
-com.darkmatter.nexora.app-packageDebugResources-36 C:\Users\User\AndroidStudioProjects\All Tools\app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
-com.darkmatter.nexora.app-packageDebugResources-37 C:\Users\User\AndroidStudioProjects\All Tools\app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
-com.darkmatter.nexora.app-debug-38 C:\Users\User\AndroidStudioProjects\All Tools\app\build\intermediates\merged_res\debug\mergeDebugResources
-com.darkmatter.nexora.app-debug-39 C:\Users\User\AndroidStudioProjects\All Tools\app\src\debug\res
-com.darkmatter.nexora.app-main-40 C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\res
+com.darkmatter.nexora.app-gridlayout-1.0.0-33 C:\Users\User\.gradle\caches\8.10.2\transforms\e5d76bb556a331843a27e90148504343\transformed\gridlayout-1.0.0\res
+com.darkmatter.nexora.app-transition-1.5.0-34 C:\Users\User\.gradle\caches\8.10.2\transforms\edfcbd010a1ef2fbc58a571fe92d1c8c\transformed\transition-1.5.0\res
+com.darkmatter.nexora.app-pngs-35 C:\Users\User\AndroidStudioProjects\All Tools\app\build\generated\res\pngs\debug
+com.darkmatter.nexora.app-resValues-36 C:\Users\User\AndroidStudioProjects\All Tools\app\build\generated\res\resValues\debug
+com.darkmatter.nexora.app-packageDebugResources-37 C:\Users\User\AndroidStudioProjects\All Tools\app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
+com.darkmatter.nexora.app-packageDebugResources-38 C:\Users\User\AndroidStudioProjects\All Tools\app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
+com.darkmatter.nexora.app-debug-39 C:\Users\User\AndroidStudioProjects\All Tools\app\build\intermediates\merged_res\debug\mergeDebugResources
+com.darkmatter.nexora.app-debug-40 C:\Users\User\AndroidStudioProjects\All Tools\app\src\debug\res
+com.darkmatter.nexora.app-main-41 C:\Users\User\AndroidStudioProjects\All Tools\app\src\main\res

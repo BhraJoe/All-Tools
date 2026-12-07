@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="brand_blue">#2864E8</color>
-    <color name="brand_cyan">#20B9D2</color>
-    <color name="brand_navy">#101D35</color>
+    <color name="brand_blue">#6750A4</color>
+    <color name="brand_cyan">#00A67E</color>
+    <color name="brand_navy">#17152B</color>
     <color name="outline_soft">#E4E8F0</color>
     <color name="surface_card">#FFFFFF</color>
     <color name="text_primary">#172033</color>
@@ -10,6 +10,7 @@
     <dimen name="card_radius">18dp</dimen>
     <dimen name="card_stroke">1dp</dimen>
     <dimen name="empty_icon_size">64dp</dimen>
+    <dimen name="hero_radius">28dp</dimen>
     <dimen name="icon_tile_size">52dp</dimen>
     <dimen name="spacing_large">24dp</dimen>
     <dimen name="spacing_medium">16dp</dimen>
@@ -50,10 +51,18 @@
         <item name="colorPrimary">@color/brand_blue</item>
         <item name="colorOnPrimary">@android:color/white</item>
         <item name="colorSecondary">@color/brand_cyan</item>
+        <item name="colorPrimaryContainer">#EADDFF</item>
+        <item name="colorOnPrimaryContainer">#21005D</item>
+        <item name="colorSurfaceContainer">#F5F2FA</item>
         <item name="android:windowLightStatusBar">?attr/isLightTheme</item>
         <item name="android:statusBarColor">?attr/colorSurface</item>
         <item name="android:navigationBarColor">?attr/colorSurface</item>
         <item name="android:windowActionModeOverlay">true</item>
         <item name="android:fontFamily">sans</item>
+    </style>
+    <style name="Widget.AllTools.BottomNavActive" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:width">64dp</item>
+        <item name="android:height">32dp</item>
+        <item name="android:color">?attr/colorPrimaryContainer</item>
     </style>
 </resources>

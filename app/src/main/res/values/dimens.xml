@@ -6,6 +6,7 @@
     <dimen name="spacing_xlarge">32dp</dimen>
     <dimen name="spacing_page">20dp</dimen>
     <dimen name="card_radius">18dp</dimen>
+    <dimen name="hero_radius">28dp</dimen>
     <dimen name="card_stroke">1dp</dimen>
     <dimen name="icon_tile_size">52dp</dimen>
     <dimen name="empty_icon_size">64dp</dimen>

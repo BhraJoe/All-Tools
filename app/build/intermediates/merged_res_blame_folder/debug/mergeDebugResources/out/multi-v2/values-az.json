@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.darkmatter.nexora.app-mergeDebugResources-36:/values-az/values-az.xml",
+            "outputFile": "com.darkmatter.nexora.app-mergeDebugResources-37:/values-az/values-az.xml",
             "map": [
                 {
                     "source": "C:\\Users\\User\\.gradle\\caches\\8.10.2\\transforms\\c954afd83d55311c0f82107d9cdc807f\\transformed\\appcompat-1.7.1\\res\\values-az\\values-az.xml",

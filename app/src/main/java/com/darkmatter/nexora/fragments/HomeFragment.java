@@ -27,6 +27,7 @@ import com.google.android.material.textview.MaterialTextView;
 
 import java.util.ArrayList;
 import java.util.List;
+import androidx.gridlayout.widget.GridLayout;
 
 public class HomeFragment extends Fragment {
     private FragmentHomeBinding binding;
@@ -78,6 +79,7 @@ public class HomeFragment extends Fragment {
     private void renderCategories(String query) {
         if (binding == null) return;
         binding.categoryContainer.removeAllViews();
+        binding.categoryContainer.setColumnCount(2);
         int matchCount = 0;
         for (Tool tool : ToolCatalog.getTools()) {
             if (CategorySearch.matches(tool.getTitle(), tool.getCategory() + " " + tool.getDescription() + " " + tool.getKeywords(), query)) {
@@ -151,9 +153,8 @@ public class HomeFragment extends Fragment {
         card.setFocusable(true);
 
         android.widget.LinearLayout content = new android.widget.LinearLayout(requireContext());
-        content.setOrientation(android.widget.LinearLayout.HORIZONTAL);
-        content.setGravity(android.view.Gravity.CENTER_VERTICAL);
-        content.setPadding(margin, margin, margin, margin);
+        content.setOrientation(android.widget.LinearLayout.VERTICAL);
+        content.setPadding(margin * 2, margin * 2, margin * 2, margin * 2);
 
         MaterialTextView icon = new MaterialTextView(requireContext());
         icon.setText(shortCategory(tool.getCategory()));
@@ -166,26 +167,26 @@ public class HomeFragment extends Fragment {
                 getResources().getDimensionPixelSize(R.dimen.icon_tile_size));
         content.addView(icon, iconParams);
 
-        android.widget.LinearLayout texts = new android.widget.LinearLayout(requireContext());
-        texts.setOrientation(android.widget.LinearLayout.VERTICAL);
-        texts.setPadding(margin, 0, 0, 0);
         MaterialTextView title = new MaterialTextView(requireContext());
         title.setText(tool.getTitle());
         title.setTextColor(requireContext().getColor(R.color.text_primary));
         title.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_TitleSmall);
+        title.setPadding(0, margin, 0, 0);
         MaterialTextView description = new MaterialTextView(requireContext());
         description.setText(tool.getDescription());
         description.setTextColor(requireContext().getColor(R.color.text_secondary));
         description.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodySmall);
-        texts.addView(title);
-        texts.addView(description);
-        content.addView(texts, new android.widget.LinearLayout.LayoutParams(
-                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        description.setMaxLines(2);
+        description.setMinLines(2);
+        content.addView(title);
+        content.addView(description);
         card.addView(content);
 
-        android.widget.LinearLayout.LayoutParams cardParams = new android.widget.LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        cardParams.bottomMargin = margin;
+        GridLayout.LayoutParams cardParams = new GridLayout.LayoutParams();
+        cardParams.width = 0;
+        cardParams.height = ViewGroup.LayoutParams.WRAP_CONTENT;
+        cardParams.columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f);
+        cardParams.setMargins(margin / 2, margin / 2, margin / 2, margin / 2);
         card.setLayoutParams(cardParams);
         card.setOnClickListener(view -> openTool(tool));
         return card;
