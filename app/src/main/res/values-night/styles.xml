@@ -1,0 +1,29 @@
+<resources>
+    <style name="Theme.AllTools" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/brand_blue</item>
+        <item name="colorOnPrimary">@color/color_night_on_primary</item>
+        <item name="colorSecondary">@color/brand_cyan</item>
+        <item name="colorOnSecondary">@color/color_night_on_secondary</item>
+        <item name="colorPrimaryContainer">@color/color_night_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/color_night_on_primary_container</item>
+        <item name="colorSecondaryContainer">@color/color_night_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/color_night_on_secondary_container</item>
+        <item name="colorSurface">@color/color_night_surface</item>
+        <item name="colorOnSurface">@color/color_night_on_surface</item>
+        <item name="colorSurfaceVariant">@color/color_night_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/color_night_on_surface_variant</item>
+        <item name="colorOutline">@color/color_night_outline</item>
+        <item name="colorOutlineVariant">@color/color_night_outline_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/color_night_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/color_night_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/color_night_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/color_night_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/color_night_surface_container_highest</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:statusBarColor">@color/color_night_surface</item>
+        <item name="android:navigationBarColor">@color/color_night_surface</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:fontFamily">sans</item>
+    </style>
+</resources>

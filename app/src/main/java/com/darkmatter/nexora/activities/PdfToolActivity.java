@@ -7,6 +7,8 @@ import android.graphics.pdf.PdfRenderer;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.ParcelFileDescriptor;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -50,22 +52,39 @@ public class PdfToolActivity extends AppCompatActivity {
     private final List<Uri> selectedPdfs = new ArrayList<>();
     private final List<Uri> selectedImages = new ArrayList<>();
     private TextView status;
+    private ImageView preview;
     private ActivityResultLauncher<String> pdfPicker;
     private ActivityResultLauncher<String[]> pdfMultiPicker;
     private ActivityResultLauncher<String[]> imageMultiPicker;
+    private AppRepository repository;
+    private boolean favourite;
+    private MenuItem favoriteMenuItem;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         binding = ActivityPdfToolBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+        setSupportActionBar(binding.toolbar);
         binding.toolbar.setNavigationOnClickListener(view -> finish());
         PDFBoxResourceLoader.init(this);
 
         tool = ToolCatalog.find(getIntent().getStringExtra(EXTRA_TOOL_ID));
         if (tool == null) { finish(); return; }
         binding.toolbar.setTitle(tool.getTitle());
-        new AppRepository(this).addRecent(tool.getId());
+        repository = new AppRepository(this);
+        repository.addRecent(tool.getId());
+        repository.isFavourite(tool.getId(), saved -> {
+            if (isFinishing() || isDestroyed()) return;
+            favourite = saved;
+            updateFavoriteMenuItem();
+        });
+        TextView header = new TextView(this);
+        header.setText(tool.getDescription());
+        header.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodyLarge);
+        header.setTextColor(getColor(com.darkmatter.nexora.R.color.text_secondary));
+        header.setPadding(dp(4), 0, dp(4), dp(16));
+        binding.toolContent.addView(header);
 
         pdfPicker = registerForActivityResult(new ActivityResultContracts.GetContent(), uri -> {
             if (uri != null) {
@@ -90,33 +109,81 @@ public class PdfToolActivity extends AppCompatActivity {
 
         status = new TextView(this);
         status.setText("No file selected");
-        status.setPadding(dp(16), dp(16), dp(16), dp(16));
+        status.setPadding(dp(18), dp(18), dp(18), dp(18));
+        status.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_TitleSmall);
+        status.setTextColor(getColor(com.darkmatter.nexora.R.color.text_primary));
+        status.setBackgroundResource(com.darkmatter.nexora.R.drawable.bg_icon_tile);
         binding.toolContent.addView(status);
         buildWorkflow();
     }
 
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        favoriteMenuItem = menu.add(Menu.NONE, 1, Menu.NONE, "Add to favorites");
+        favoriteMenuItem.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
+        updateFavoriteMenuItem();
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == 1 && tool != null) {
+            item.setEnabled(false);
+            repository.toggleFavourite(tool.getId(), saved -> {
+                if (isFinishing() || isDestroyed()) return;
+                favourite = saved;
+                updateFavoriteMenuItem();
+                item.setEnabled(true);
+                Toast.makeText(this, favourite ? "Added to favorites" : "Removed from favorites",
+                        Toast.LENGTH_SHORT).show();
+            });
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
+    private void updateFavoriteMenuItem() {
+        if (favoriteMenuItem == null) return;
+        String label = favourite ? "Remove from favorites" : "Add to favorites";
+        favoriteMenuItem.setIcon(favourite
+                ? com.darkmatter.nexora.R.drawable.ic_favorite
+                : com.darkmatter.nexora.R.drawable.ic_favorite_border);
+        favoriteMenuItem.setTitle(label);
+        favoriteMenuItem.setContentDescription(label);
+        favoriteMenuItem.setIconTintList(android.content.res.ColorStateList.valueOf(
+                getColor(com.darkmatter.nexora.R.color.brand_blue)));
+    }
+
     private void buildWorkflow() {
+        addSectionTitle("01  ·  Select your files");
         if ("pdf_reader".equals(tool.getId())) {
-            addButton("Select PDF", () -> pdfPicker.launch("application/pdf"));
-            addButton("Preview first page", this::previewPdf);
+            addButton("Choose PDF document", () -> pdfPicker.launch("application/pdf"), false);
+            addSectionTitle("02  ·  Preview");
+            addButton("Open first page", this::previewPdf, true);
         } else if ("pdf_merge".equals(tool.getId())) {
-            addButton("Select PDF files", () -> pdfMultiPicker.launch(new String[]{"application/pdf"}));
-            addButton("Merge PDFs", this::mergePdfs);
+            addButton("Choose PDF documents", () -> pdfMultiPicker.launch(new String[]{"application/pdf"}), false);
+            addSectionTitle("02  ·  Combine documents");
+            addButton("Merge PDFs", this::mergePdfs, true);
         } else if ("pdf_split".equals(tool.getId())) {
-            addButton("Select PDF", () -> pdfPicker.launch("application/pdf"));
-            addButton("Split into pages", this::splitPdf);
+            addButton("Choose PDF document", () -> pdfPicker.launch("application/pdf"), false);
+            addSectionTitle("02  ·  Split");
+            addButton("Split into pages", this::splitPdf, true);
         } else if ("pdf_extract".equals(tool.getId())) {
-            addButton("Select PDF", () -> pdfPicker.launch("application/pdf"));
+            addButton("Choose PDF document", () -> pdfPicker.launch("application/pdf"), false);
+            addSectionTitle("02  ·  Choose pages");
             TextInputLayout pages = addInput("Pages, for example 1,3-5");
-            addButton("Extract pages", () -> extractPages(pages));
+            addSectionTitle("03  ·  Export");
+            addButton("Extract selected pages", () -> extractPages(pages), true);
         } else if ("pdf_to_images".equals(tool.getId())) {
-            addButton("Select PDF", () -> pdfPicker.launch("application/pdf"));
-            addButton("Convert pages to PNG", this::pdfToImages);
+            addButton("Choose PDF document", () -> pdfPicker.launch("application/pdf"), false);
+            addSectionTitle("02  ·  Convert");
+            addButton("Convert pages to PNG", this::pdfToImages, true);
         } else if ("images_to_pdf".equals(tool.getId())) {
-            addButton("Select images", () -> imageMultiPicker.launch(new String[]{"image/*"}));
-            addButton("Create PDF", this::imagesToPdf);
+            addButton("Choose images", () -> imageMultiPicker.launch(new String[]{"image/*"}), false);
+            addSectionTitle("02  ·  Export");
+            addButton("Create PDF", this::imagesToPdf, true);
         } else {
-            addButton("Select PDF", () -> pdfPicker.launch("application/pdf"));
+            addButton("Choose PDF document", () -> pdfPicker.launch("application/pdf"), false);
         }
     }
 
@@ -124,9 +191,14 @@ public class PdfToolActivity extends AppCompatActivity {
         return (int) (value * getResources().getDisplayMetrics().density);
     }
 
-    private void addButton(String name, Runnable action) {
-        MaterialButton button = new MaterialButton(this);
+    private void addButton(String name, Runnable action, boolean primary) {
+        MaterialButton button = primary
+                ? new MaterialButton(this)
+                : new MaterialButton(this, null,
+                com.google.android.material.R.attr.materialButtonOutlinedStyle);
         button.setText(name);
+        button.setAllCaps(false);
+        button.setCornerRadius(dp(14));
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, dp(52));
         params.bottomMargin = dp(8);
@@ -135,10 +207,31 @@ public class PdfToolActivity extends AppCompatActivity {
         binding.toolContent.addView(button);
     }
 
+    private void addSectionTitle(String title) {
+        TextView heading = new TextView(this);
+        heading.setText(title);
+        heading.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_TitleSmall);
+        heading.setTextColor(getColor(com.darkmatter.nexora.R.color.text_primary));
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        params.topMargin = dp(12);
+        params.bottomMargin = dp(8);
+        heading.setLayoutParams(params);
+        binding.toolContent.addView(heading);
+    }
+
     private TextInputLayout addInput(String hint) {
         TextInputLayout layout = new TextInputLayout(this);
         layout.setHint(hint);
-        layout.setBoxBackgroundMode(TextInputLayout.BOX_BACKGROUND_OUTLINE);
+        layout.setBoxBackgroundMode(TextInputLayout.BOX_BACKGROUND_FILLED);
+        layout.setBoxBackgroundColor(getColor(com.darkmatter.nexora.R.color.surface_card));
+        layout.setBoxStrokeWidth(0);
+        layout.setBoxStrokeWidthFocused(0);
+        layout.setBoxCornerRadii(dp(14), dp(14), dp(14), dp(14));
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        params.bottomMargin = dp(12);
+        layout.setLayoutParams(params);
         binding.toolContent.addView(layout);
         layout.addView(new TextInputEditText(layout.getContext()));
         return layout;
@@ -168,8 +261,11 @@ public class PdfToolActivity extends AppCompatActivity {
             page.close();
             renderer.close();
             descriptor.close();
-            ImageView preview = new ImageView(this);
+            preview = new ImageView(this);
             preview.setAdjustViewBounds(true);
+            preview.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            preview.setPadding(dp(12), dp(12), dp(12), dp(12));
+            preview.setBackgroundResource(com.darkmatter.nexora.R.drawable.bg_icon_tile);
             preview.setImageBitmap(bitmap);
             binding.toolContent.addView(preview);
             status.setText("Preview: page 1 of " + countPdfPages(file));

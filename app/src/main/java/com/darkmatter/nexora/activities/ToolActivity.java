@@ -56,12 +56,14 @@ public class ToolActivity extends AppCompatActivity {
     private Tool tool;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private boolean favourite;
+    private MenuItem favoriteMenuItem;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         binding = ActivityToolBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+        setSupportActionBar(binding.toolbar);
         binding.toolbar.setNavigationOnClickListener(view -> finish());
 
         String toolId = getIntent().getStringExtra(EXTRA_TOOL_ID);
@@ -73,6 +75,12 @@ public class ToolActivity extends AppCompatActivity {
         binding.toolbar.setTitle(tool.getTitle());
         repository = new AppRepository(this);
         repository.addRecent(tool.getId());
+        repository.isFavourite(tool.getId(), saved -> {
+            if (isFinishing() || isDestroyed()) return;
+            favourite = saved;
+            updateFavoriteMenuItem();
+        });
+        addToolHeader();
 
         switch (tool.getId()) {
             case "word_count":
@@ -144,10 +152,23 @@ public class ToolActivity extends AppCompatActivity {
         }
     }
 
+    private void addToolHeader() {
+        TextView header = new TextView(this);
+        header.setText(tool.getDescription());
+        header.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodyLarge);
+        header.setTextColor(getColor(R.color.text_secondary));
+        header.setPadding(dp(4), 0, dp(4), dp(16));
+        binding.toolContent.addView(header);
+    }
+
     private TextInputLayout addInput(String hint, boolean multiline) {
         TextInputLayout layout = new TextInputLayout(this);
         layout.setHint(hint);
-        layout.setBoxBackgroundMode(TextInputLayout.BOX_BACKGROUND_OUTLINE);
+        layout.setBoxBackgroundMode(TextInputLayout.BOX_BACKGROUND_FILLED);
+        layout.setBoxBackgroundColor(getColor(R.color.surface_card));
+        layout.setBoxStrokeWidth(0);
+        layout.setBoxStrokeWidthFocused(0);
+        layout.setBoxCornerRadii(dp(14), dp(14), dp(14), dp(14));
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         params.bottomMargin = dp(12);
@@ -165,6 +186,8 @@ public class ToolActivity extends AppCompatActivity {
     private MaterialButton addButton(String text) {
         MaterialButton button = new MaterialButton(this);
         button.setText(text);
+        button.setAllCaps(false);
+        button.setCornerRadius(dp(14));
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, dp(52));
         params.bottomMargin = dp(8);
@@ -176,15 +199,90 @@ public class ToolActivity extends AppCompatActivity {
     private TextView addOutput(String initial) {
         TextView output = new TextView(this);
         output.setText(initial);
-        output.setPadding(dp(16), dp(16), dp(16), dp(16));
-        output.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_TitleMedium);
+        output.setPadding(dp(18), dp(18), dp(18), dp(18));
+        output.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_HeadlineSmall);
         output.setBackgroundResource(R.drawable.bg_icon_tile);
+        output.setTextColor(getColor(R.color.text_primary));
+        output.setGravity(android.view.Gravity.CENTER);
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         params.bottomMargin = dp(12);
         output.setLayoutParams(params);
         binding.toolContent.addView(output);
         return output;
+    }
+
+    private void addSectionTitle(String title) {
+        TextView label = new TextView(this);
+        label.setText(title);
+        label.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_TitleSmall);
+        label.setTextColor(getColor(R.color.text_primary));
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        params.topMargin = dp(8);
+        params.bottomMargin = dp(8);
+        label.setLayoutParams(params);
+        binding.toolContent.addView(label);
+    }
+
+    private TextView[] addMetricCards(String... labels) {
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        TextView[] values = new TextView[labels.length];
+        for (int i = 0; i < labels.length; i++) {
+            com.google.android.material.card.MaterialCardView card =
+                    new com.google.android.material.card.MaterialCardView(this);
+            card.setRadius(dp(16));
+            card.setCardElevation(0f);
+            card.setCardBackgroundColor(getColor(R.color.surface_card));
+            card.setStrokeWidth(getResources().getDimensionPixelSize(R.dimen.card_stroke));
+            card.setStrokeColor(getColor(R.color.outline_soft));
+
+            LinearLayout content = new LinearLayout(this);
+            content.setOrientation(LinearLayout.VERTICAL);
+            content.setGravity(android.view.Gravity.CENTER);
+            content.setPadding(dp(8), dp(14), dp(8), dp(14));
+
+            values[i] = new TextView(this);
+            values[i].setText("0");
+            values[i].setGravity(android.view.Gravity.CENTER);
+            values[i].setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_TitleLarge);
+            values[i].setTextColor(getColor(R.color.brand_blue));
+
+            TextView caption = new TextView(this);
+            caption.setText(labels[i]);
+            caption.setGravity(android.view.Gravity.CENTER);
+            caption.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_LabelSmall);
+            caption.setTextColor(getColor(R.color.text_secondary));
+
+            content.addView(values[i]);
+            content.addView(caption);
+            card.addView(content);
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                    0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            params.setMargins(dp(3), dp(3), dp(3), dp(3));
+            row.addView(card, params);
+        }
+        LinearLayout.LayoutParams rowParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        rowParams.bottomMargin = dp(12);
+        binding.toolContent.addView(row, rowParams);
+        return values;
+    }
+
+    private MaterialButton addSecondaryButton(String text) {
+        MaterialButton button = new MaterialButton(this,
+                null,
+                com.google.android.material.R.attr.materialButtonOutlinedStyle);
+        button.setText(text);
+        button.setAllCaps(false);
+        button.setCornerRadius(dp(14));
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(52));
+        params.bottomMargin = dp(8);
+        button.setLayoutParams(params);
+        binding.toolContent.addView(button);
+        return button;
     }
 
     private TextInputEditText input(TextInputLayout layout) {
@@ -206,8 +304,10 @@ public class ToolActivity extends AppCompatActivity {
     }
 
     private void buildWordCounter() {
+        addSectionTitle("Text");
         TextInputLayout input = addInput("Enter text", true);
-        TextView output = addOutput("Words: 0\nCharacters: 0\nLines: 0");
+        addSectionTitle("Live totals");
+        TextView[] metrics = addMetricCards("Words", "Characters", "Lines");
         input.getEditText().addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
             @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
@@ -215,41 +315,50 @@ public class ToolActivity extends AppCompatActivity {
                 String trimmed = text.trim();
                 int words = trimmed.isEmpty() ? 0 : trimmed.split("\\s+").length;
                 int lines = text.isEmpty() ? 0 : text.split("\\r?\\n", -1).length;
-                output.setText("Words: " + words + "\nCharacters: " + text.length() + "\nLines: " + lines);
+                metrics[0].setText(String.valueOf(words));
+                metrics[1].setText(String.valueOf(text.length()));
+                metrics[2].setText(String.valueOf(lines));
             }
             @Override public void afterTextChanged(Editable s) { }
         });
     }
 
     private void buildCharacterCounter() {
+        addSectionTitle("Text");
         TextInputLayout input = addInput("Enter text", true);
-        TextView output = addOutput("Characters: 0\nWithout spaces: 0");
+        addSectionTitle("Live totals");
+        TextView[] metrics = addMetricCards("Characters", "No spaces");
         input.getEditText().addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
             @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
                 String text = s.toString();
-                output.setText("Characters: " + text.length()
-                        + "\nWithout spaces: " + text.replaceAll("\\s", "").length());
+                metrics[0].setText(String.valueOf(text.length()));
+                metrics[1].setText(String.valueOf(text.replaceAll("\\s", "").length()));
             }
             @Override public void afterTextChanged(Editable s) { }
         });
     }
 
     private void buildCaseConverter() {
+        addSectionTitle("Text");
         TextInputLayout input = addInput("Enter text", true);
+        addSectionTitle("Converted text");
         TextView output = addOutput("Converted text appears here");
+        addSectionTitle("Conversion");
         MaterialButton upper = addButton("UPPERCASE");
         upper.setOnClickListener(v -> output.setText(text(input).toUpperCase(Locale.ROOT)));
-        MaterialButton lower = addButton("lowercase");
+        MaterialButton lower = addSecondaryButton("lowercase");
         lower.setOnClickListener(v -> output.setText(text(input).toLowerCase(Locale.ROOT)));
-        MaterialButton title = addButton("Title Case");
+        MaterialButton title = addSecondaryButton("Title Case");
         title.setOnClickListener(v -> output.setText(toTitleCase(text(input))));
         MaterialButton copy = addButton("Copy result");
         copy.setOnClickListener(v -> copyText(output.getText().toString()));
     }
 
     private void buildTextTransform(String hint, boolean copy) {
+        addSectionTitle("Text");
         TextInputLayout input = addInput(hint, true);
+        addSectionTitle("Result");
         TextView output = addOutput("Result");
         addButton("Transform").setOnClickListener(v -> {
             String value = text(input);
@@ -259,7 +368,9 @@ public class ToolActivity extends AppCompatActivity {
     }
 
     private void buildRemoveSpaces() {
+        addSectionTitle("Text");
         TextInputLayout input = addInput("Enter text", true);
+        addSectionTitle("Cleaned text");
         TextView output = addOutput("Cleaned text");
         addButton("Remove extra spaces").setOnClickListener(v ->
                 output.setText(text(input).replaceAll("[ \\t]+", " ").replaceAll(" *\\n *", "\n").trim()));
@@ -267,7 +378,9 @@ public class ToolActivity extends AppCompatActivity {
     }
 
     private void buildDuplicateRemover() {
+        addSectionTitle("Text");
         TextInputLayout input = addInput("Enter one item per line", true);
+        addSectionTitle("Unique lines");
         TextView output = addOutput("Unique lines");
         addButton("Remove duplicates").setOnClickListener(v -> {
             LinkedHashSet<String> unique = new LinkedHashSet<>();
@@ -290,6 +403,7 @@ public class ToolActivity extends AppCompatActivity {
     }
 
     private void buildPasswordGenerator() {
+        addSectionTitle("Password settings");
         TextInputLayout length = addInput("Password length", false);
         input(length).setText("16");
         input(length).setInputType(InputType.TYPE_CLASS_NUMBER);
@@ -305,10 +419,23 @@ public class ToolActivity extends AppCompatActivity {
         CheckBox symbols = new CheckBox(this);
         symbols.setText("Symbols");
         symbols.setChecked(true);
-        binding.toolContent.addView(upper);
-        binding.toolContent.addView(lower);
-        binding.toolContent.addView(numbers);
-        binding.toolContent.addView(symbols);
+        com.google.android.material.card.MaterialCardView options =
+                new com.google.android.material.card.MaterialCardView(this);
+        options.setRadius(dp(16));
+        options.setCardElevation(0f);
+        options.setCardBackgroundColor(getColor(R.color.surface_card));
+        options.setStrokeWidth(getResources().getDimensionPixelSize(R.dimen.card_stroke));
+        options.setStrokeColor(getColor(R.color.outline_soft));
+        LinearLayout optionsContent = new LinearLayout(this);
+        optionsContent.setOrientation(LinearLayout.VERTICAL);
+        optionsContent.setPadding(dp(12), dp(8), dp(12), dp(8));
+        optionsContent.addView(upper);
+        optionsContent.addView(lower);
+        optionsContent.addView(numbers);
+        optionsContent.addView(symbols);
+        options.addView(optionsContent);
+        binding.toolContent.addView(options);
+        addSectionTitle("Generated password");
         TextView output = addOutput("Generated password");
         addButton("Generate").setOnClickListener(v -> {
             try {
@@ -332,6 +459,7 @@ public class ToolActivity extends AppCompatActivity {
     }
 
     private void buildPasswordStrength() {
+        addSectionTitle("Password");
         TextInputLayout input = addInput("Enter a password", false);
         input(input).setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
         TextView output = addOutput("Strength: —");
@@ -353,6 +481,7 @@ public class ToolActivity extends AppCompatActivity {
     }
 
     private void buildRandomNumber() {
+        addSectionTitle("Number range");
         TextInputLayout minimum = addInput("Minimum", false);
         TextInputLayout maximum = addInput("Maximum", false);
         input(minimum).setInputType(InputType.TYPE_CLASS_NUMBER);
@@ -376,27 +505,175 @@ public class ToolActivity extends AppCompatActivity {
     }
 
     private void buildCalculator() {
-        TextInputLayout expression = addInput("Expression, for example 25 × 4", false);
-        TextView output = addOutput("Result");
-        addButton("Calculate").setOnClickListener(v -> {
-            try {
-                double result = ExpressionEngine.evaluate(text(expression));
-                DecimalFormat format = new DecimalFormat("#.########");
-                String resultText = format.format(result);
-                output.setText(resultText);
-                repository.addCalculation(text(expression), resultText);
-            } catch (Exception e) {
-                output.setText("Error");
-                toast(e.getMessage());
+        boolean scientific = "scientific_calc".equals(tool.getId());
+        com.google.android.material.card.MaterialCardView display =
+                new com.google.android.material.card.MaterialCardView(this);
+        display.setCardElevation(0f);
+        display.setRadius(dp(24));
+        display.setCardBackgroundColor(getColor(R.color.surface_card));
+        display.setStrokeWidth(getResources().getDimensionPixelSize(R.dimen.card_stroke));
+        display.setStrokeColor(getColor(R.color.outline_soft));
+
+        LinearLayout displayContent = new LinearLayout(this);
+        displayContent.setOrientation(LinearLayout.VERTICAL);
+        displayContent.setPadding(dp(20), dp(18), dp(20), dp(18));
+
+        TextView expressionView = new TextView(this);
+        expressionView.setText("0");
+        expressionView.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_TitleMedium);
+        expressionView.setTextColor(getColor(R.color.text_secondary));
+        expressionView.setGravity(android.view.Gravity.END);
+
+        TextView resultView = new TextView(this);
+        resultView.setText("0");
+        resultView.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_HeadlineLarge);
+        resultView.setTextColor(getColor(R.color.text_primary));
+        resultView.setGravity(android.view.Gravity.END);
+
+        displayContent.addView(expressionView);
+        displayContent.addView(resultView);
+        display.addView(displayContent);
+        binding.toolContent.addView(display);
+
+        if (scientific) {
+            androidx.gridlayout.widget.GridLayout scientificGrid =
+                    new androidx.gridlayout.widget.GridLayout(this);
+            scientificGrid.setColumnCount(5);
+            binding.toolContent.addView(scientificGrid);
+            for (String label : new String[]{"(", ")", "sin", "cos", "tan"}) {
+                addCalculatorKey(scientificGrid, label, expressionView, resultView, true);
             }
-        });
-        addButton("Clear").setOnClickListener(v -> {
-            input(expression).setText("");
-            output.setText("Result");
-        });
+            for (String label : new String[]{"sqrt", "ln", "log", "π", "^"}) {
+                addCalculatorKey(scientificGrid, label, expressionView, resultView, true);
+            }
+        }
+
+        androidx.gridlayout.widget.GridLayout keypad =
+                new androidx.gridlayout.widget.GridLayout(this);
+        keypad.setColumnCount(4);
+        LinearLayout.LayoutParams keypadParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        keypadParams.topMargin = dp(12);
+        keypad.setLayoutParams(keypadParams);
+        binding.toolContent.addView(keypad);
+
+        String[][] keys = {
+                {"AC", "⌫", "%", "÷"},
+                {"7", "8", "9", "×"},
+                {"4", "5", "6", "−"},
+                {"1", "2", "3", "+"},
+                {"±", "0", ".", "="}
+        };
+        for (String[] row : keys) {
+            for (String key : row) {
+                addCalculatorKey(keypad, key, expressionView, resultView, false);
+            }
+        }
+    }
+
+    private void addCalculatorKey(androidx.gridlayout.widget.GridLayout grid, String label,
+                                  TextView expressionView, TextView resultView, boolean scientific) {
+        com.google.android.material.button.MaterialButton key =
+                new com.google.android.material.button.MaterialButton(this);
+        key.setText(label);
+        key.setAllCaps(false);
+        key.setCornerRadius(dp(16));
+        key.setInsetTop(0);
+        key.setInsetBottom(0);
+
+        boolean operator = "÷×−+=".contains(label) || "%".equals(label) || "^".equals(label);
+        boolean utility = "AC⌫±".contains(label);
+        if ("=".equals(label)) {
+            key.setBackgroundTintList(android.content.res.ColorStateList.valueOf(getColor(R.color.brand_blue)));
+            key.setTextColor(getColor(android.R.color.white));
+        } else if (operator) {
+            key.setBackgroundTintList(android.content.res.ColorStateList.valueOf(
+                    getColor(scientific ? R.color.surface_card : R.color.surface_card)));
+            key.setTextColor(getColor(R.color.brand_blue));
+        } else if (scientific) {
+            key.setBackgroundTintList(android.content.res.ColorStateList.valueOf(
+                    getColor(R.color.surface_card)));
+            key.setTextColor(getColor(R.color.brand_cyan));
+        } else if (utility) {
+            key.setBackgroundTintList(android.content.res.ColorStateList.valueOf(
+                    getColor(R.color.surface_card)));
+            key.setTextColor(getColor(R.color.brand_blue));
+        } else {
+            key.setBackgroundTintList(android.content.res.ColorStateList.valueOf(
+                    getColor(R.color.surface_card)));
+            key.setTextColor(getColor(R.color.text_primary));
+        }
+
+        androidx.gridlayout.widget.GridLayout.LayoutParams params =
+                new androidx.gridlayout.widget.GridLayout.LayoutParams();
+        params.width = 0;
+        params.height = dp(scientific ? 46 : 64);
+        params.columnSpec = androidx.gridlayout.widget.GridLayout.spec(
+                androidx.gridlayout.widget.GridLayout.UNDEFINED, 1f);
+        int margin = dp(4);
+        params.setMargins(margin, margin, margin, margin);
+        key.setLayoutParams(params);
+        key.setOnClickListener(v -> handleCalculatorKey(label, expressionView, resultView));
+        grid.addView(key);
+    }
+
+    private void handleCalculatorKey(String key, TextView expressionView, TextView resultView) {
+        String expression = expressionView.getText().toString();
+        if ("0".equals(expression) || "Error".equals(expression) || "Infinity".equals(expression)) {
+            expression = "";
+        }
+
+        if ("AC".equals(key)) {
+            expressionView.setText("0");
+            resultView.setText("0");
+            return;
+        }
+        if ("⌫".equals(key)) {
+            expression = expression.length() <= 1 ? "0" : expression.substring(0, expression.length() - 1);
+            expressionView.setText(expression);
+            return;
+        }
+        if ("±".equals(key)) {
+            if (expression.startsWith("-")) expression = expression.substring(1);
+            else if (!expression.isEmpty() && !"0".equals(expression)) expression = "-" + expression;
+            expressionView.setText(expression.isEmpty() ? "0" : expression);
+            return;
+        }
+        if ("=".equals(key)) {
+            calculateExpression(expressionView, resultView);
+            return;
+        }
+
+        String value = key;
+        if ("×".equals(key)) value = "×";
+        else if ("÷".equals(key)) value = "÷";
+        else if ("−".equals(key)) value = "−";
+        else if ("%".equals(key)) value = "%";
+        else if ("π".equals(key)) value = "pi";
+        else if ("sqrt".equals(key) || "sin".equals(key) || "cos".equals(key)
+                || "tan".equals(key) || "ln".equals(key) || "log".equals(key)) {
+            value = key + "(";
+        }
+
+        expressionView.setText(expression + value);
+    }
+
+    private void calculateExpression(TextView expressionView, TextView resultView) {
+        String expression = expressionView.getText().toString();
+        try {
+            double result = ExpressionEngine.evaluate(expression);
+            DecimalFormat format = new DecimalFormat("#.########");
+            String resultText = format.format(result);
+            resultView.setText(resultText);
+            repository.addCalculation(expression, resultText);
+        } catch (Exception e) {
+            resultView.setText("Error");
+            toast(e.getMessage());
+        }
     }
 
     private void buildPercentageCalculator() {
+        addSectionTitle("Percentage inputs");
         TextInputLayout value = addInput("Value", false);
         TextInputLayout percent = addInput("Percentage", false);
         input(value).setInputType(InputType.TYPE_NUMBER_FLAG_DECIMAL);
@@ -412,6 +689,7 @@ public class ToolActivity extends AppCompatActivity {
     }
 
     private void buildAgeCalculator() {
+        addSectionTitle("Date of birth");
         TextInputLayout birth = addInput("Birth date (YYYY-MM-DD)", false);
         TextView output = addOutput("Age");
         addButton("Calculate").setOnClickListener(v -> {
@@ -427,6 +705,7 @@ public class ToolActivity extends AppCompatActivity {
     }
 
     private void buildBmiCalculator() {
+        addSectionTitle("Health inputs");
         TextInputLayout weight = addInput("Weight (kg)", false);
         TextInputLayout height = addInput("Height (cm)", false);
         TextView output = addOutput("BMI");
@@ -443,6 +722,7 @@ public class ToolActivity extends AppCompatActivity {
     }
 
     private void buildDiscountCalculator() {
+        addSectionTitle("Price details");
         TextInputLayout price = addInput("Original price", false);
         TextInputLayout discount = addInput("Discount (%)", false);
         TextView output = addOutput("Final price");
@@ -458,6 +738,7 @@ public class ToolActivity extends AppCompatActivity {
     }
 
     private void buildUnitConverter() {
+        addSectionTitle("Conversion inputs");
         TextInputLayout value = addInput("Value", false);
         Spinner category = new Spinner(this);
         Spinner source = new Spinner(this);
@@ -521,14 +802,30 @@ public class ToolActivity extends AppCompatActivity {
     }
 
     private void buildQrGenerator() {
+        addSectionTitle("01  ·  Your content");
         TextInputLayout input = addInput("Text or URL", true);
-        TextView output = addOutput("QR preview");
+        addSectionTitle("02  ·  QR preview");
+        com.google.android.material.card.MaterialCardView previewCard =
+                new com.google.android.material.card.MaterialCardView(this);
+        previewCard.setRadius(dp(20));
+        previewCard.setCardElevation(0f);
+        previewCard.setCardBackgroundColor(getColor(R.color.surface_card));
+        previewCard.setStrokeWidth(getResources().getDimensionPixelSize(R.dimen.card_stroke));
+        previewCard.setStrokeColor(getColor(R.color.outline_soft));
         android.widget.ImageView preview = new android.widget.ImageView(this);
         preview.setAdjustViewBounds(true);
-        preview.setMaxHeight(dp(300));
-        preview.setPadding(dp(16), dp(16), dp(16), dp(16));
-        binding.toolContent.addView(preview);
+        preview.setScaleType(android.widget.ImageView.ScaleType.FIT_CENTER);
+        preview.setMinimumHeight(dp(240));
+        preview.setMaxHeight(dp(320));
+        preview.setPadding(dp(24), dp(24), dp(24), dp(24));
+        previewCard.addView(preview);
+        LinearLayout.LayoutParams previewParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        previewParams.bottomMargin = dp(12);
+        binding.toolContent.addView(previewCard, previewParams);
+        TextView output = addOutput("Your QR code will appear here");
         final Bitmap[] qrBitmap = {null};
+        addSectionTitle("03  ·  Create and share");
         addButton("Generate QR").setOnClickListener(v -> {
             String value = text(input);
             if (value.isEmpty()) {
@@ -575,6 +872,7 @@ public class ToolActivity extends AppCompatActivity {
     }
 
     private void buildNotepad() {
+        addSectionTitle("Note");
         TextInputLayout title = addInput("Note title", false);
         TextInputLayout content = addInput("Write your note", true);
         addButton("Save note").setOnClickListener(v -> {
@@ -588,6 +886,7 @@ public class ToolActivity extends AppCompatActivity {
     }
 
     private void buildTodo() {
+        addSectionTitle("Create task");
         TextInputLayout task = addInput("New task", false);
         addButton("Add task").setOnClickListener(v -> {
             if (text(task).isEmpty()) {
@@ -602,6 +901,8 @@ public class ToolActivity extends AppCompatActivity {
 
     private void buildStopwatch() {
         TextView time = addOutput("00:00.0");
+        time.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_DisplaySmall);
+        time.setPadding(dp(18), dp(32), dp(18), dp(32));
         final long[] startedAt = {0};
         final boolean[] running = {false};
         final Runnable[] ticker = new Runnable[1];
@@ -619,18 +920,37 @@ public class ToolActivity extends AppCompatActivity {
                 handler.post(ticker[0]);
             }
         });
-        addButton("Stop").setOnClickListener(v -> running[0] = false);
-        addButton("Reset").setOnClickListener(v -> {
+        addSecondaryButton("Stop").setOnClickListener(v -> running[0] = false);
+        addSecondaryButton("Reset").setOnClickListener(v -> {
             running[0] = false;
             time.setText("00:00.0");
         });
     }
 
     private void buildCountdown() {
+        addSectionTitle("Duration");
         TextInputLayout seconds = addInput("Seconds", false);
         input(seconds).setInputType(InputType.TYPE_CLASS_NUMBER);
         input(seconds).setText("60");
+        LinearLayout presets = new LinearLayout(this);
+        presets.setOrientation(LinearLayout.HORIZONTAL);
+        String[][] presetValues = {{"15s", "15"}, {"30s", "30"}, {"1m", "60"}, {"5m", "300"}};
+        for (String[] preset : presetValues) {
+            MaterialButton presetButton = new MaterialButton(this, null,
+                    com.google.android.material.R.attr.materialButtonOutlinedStyle);
+            presetButton.setText(preset[0]);
+            presetButton.setAllCaps(false);
+            presetButton.setCornerRadius(dp(12));
+            LinearLayout.LayoutParams presetParams = new LinearLayout.LayoutParams(
+                    0, dp(44), 1f);
+            presetParams.setMargins(dp(3), 0, dp(3), dp(8));
+            presets.addView(presetButton, presetParams);
+            presetButton.setOnClickListener(v -> input(seconds).setText(preset[1]));
+        }
+        binding.toolContent.addView(presets);
         TextView time = addOutput("01:00");
+        time.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_DisplaySmall);
+        time.setPadding(dp(18), dp(32), dp(18), dp(32));
         final boolean[] running = {false};
         final int[] remaining = {60};
         final Runnable[] ticker = new Runnable[1];
@@ -654,10 +974,11 @@ public class ToolActivity extends AppCompatActivity {
                 handler.postDelayed(ticker[0], 1000);
             } catch (Exception e) { toast("Enter between 1 and 86400 seconds."); }
         });
-        addButton("Stop").setOnClickListener(v -> running[0] = false);
+        addSecondaryButton("Stop").setOnClickListener(v -> running[0] = false);
     }
 
     private void buildDateCalculator() {
+        addSectionTitle("Choose dates");
         TextInputLayout first = addInput("First date (YYYY-MM-DD)", false);
         TextInputLayout second = addInput("Second date (YYYY-MM-DD)", false);
         TextView output = addOutput("Difference");
@@ -697,23 +1018,37 @@ public class ToolActivity extends AppCompatActivity {
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
-        menu.add(Menu.NONE, 1, Menu.NONE, "Favorite")
-                .setIcon(R.drawable.ic_favorite)
-                .setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
+        favoriteMenuItem = menu.add(Menu.NONE, 1, Menu.NONE, "Add to favorites");
+        favoriteMenuItem.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
+        updateFavoriteMenuItem();
         return true;
     }
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         if (item.getItemId() == 1 && tool != null) {
-            favourite = !favourite;
-            repository.setFavourite(tool.getId(), favourite);
-            item.setTitle(favourite ? "Remove favorite" : "Favorite");
-            Toast.makeText(this, favourite ? "Added to favorites" : "Removed from favorites",
-                    Toast.LENGTH_SHORT).show();
+            item.setEnabled(false);
+            repository.toggleFavourite(tool.getId(), saved -> {
+                if (isFinishing() || isDestroyed()) return;
+                favourite = saved;
+                updateFavoriteMenuItem();
+                item.setEnabled(true);
+                Toast.makeText(this, favourite ? "Added to favorites" : "Removed from favorites",
+                        Toast.LENGTH_SHORT).show();
+            });
             return true;
         }
         return super.onOptionsItemSelected(item);
+    }
+
+    private void updateFavoriteMenuItem() {
+        if (favoriteMenuItem == null) return;
+        String label = favourite ? "Remove from favorites" : "Add to favorites";
+        favoriteMenuItem.setIcon(favourite ? R.drawable.ic_favorite : R.drawable.ic_favorite_border);
+        favoriteMenuItem.setTitle(label);
+        favoriteMenuItem.setContentDescription(label);
+        favoriteMenuItem.setIconTintList(android.content.res.ColorStateList.valueOf(
+                getColor(R.color.brand_blue)));
     }
 
     private String formatElapsed(long elapsed) {

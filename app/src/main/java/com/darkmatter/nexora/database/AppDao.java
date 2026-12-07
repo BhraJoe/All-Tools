@@ -18,6 +18,9 @@ public interface AppDao {
     @Query("SELECT * FROM favourites ORDER BY createdAt DESC")
     List<FavouriteEntity> getFavourites();
 
+    @Query("SELECT EXISTS(SELECT 1 FROM favourites WHERE toolId = :toolId)")
+    boolean isFavourite(String toolId);
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     void setRecent(RecentToolEntity entity);
 

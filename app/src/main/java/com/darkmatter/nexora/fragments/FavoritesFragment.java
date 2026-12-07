@@ -14,7 +14,7 @@ import androidx.fragment.app.Fragment;
 
 import com.darkmatter.nexora.R;
 import com.darkmatter.nexora.databinding.FragmentMessageBinding;
-import com.darkmatter.nexora.database.AllToolsDatabase;
+import com.darkmatter.nexora.database.AppRepository;
 import com.darkmatter.nexora.database.FavouriteEntity;
 import com.darkmatter.nexora.tools.ToolCatalog;
 import com.darkmatter.nexora.models.Tool;
@@ -23,36 +23,59 @@ import com.darkmatter.nexora.activities.ImageToolActivity;
 import com.darkmatter.nexora.activities.QrScannerActivity;
 import com.darkmatter.nexora.activities.ToolActivity;
 import com.google.android.material.card.MaterialCardView;
-import java.util.List;
-import java.util.concurrent.Executors;
+import com.google.android.material.button.MaterialButton;
 
 public class FavoritesFragment extends Fragment {
+    private FragmentMessageBinding binding;
+    private AppRepository repository;
+
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
-        FragmentMessageBinding binding = FragmentMessageBinding.inflate(inflater, container, false);
+        binding = FragmentMessageBinding.inflate(inflater, container, false);
+        repository = new AppRepository(requireContext());
         binding.messageIcon.setText("♡");
         binding.messageTitle.setText(R.string.favorites_empty_title);
         binding.messageDescription.setText(R.string.favorites_empty_description);
-        Executors.newSingleThreadExecutor().execute(() -> {
-            List<FavouriteEntity> favourites = AllToolsDatabase.getInstance(requireContext())
-                    .appDao().getFavourites();
-            requireActivity().runOnUiThread(() -> {
-                if (favourites.isEmpty()) return;
-                binding.messageTitle.setText("Saved utilities");
-                binding.messageDescription.setText(favourites.size() + " favorites");
-                binding.messageIcon.setText("♡");
-                LinearLayout root = (LinearLayout) binding.getRoot();
-                root.setGravity(android.view.Gravity.TOP | android.view.Gravity.CENTER_HORIZONTAL);
-                for (FavouriteEntity favourite : favourites) {
-                    Tool tool = ToolCatalog.find(favourite.toolId);
-                    if (tool == null) continue;
-                    root.addView(createToolCard(tool));
-                }
-            });
-        });
         return binding.getRoot();
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        loadFavourites();
+    }
+
+    private void loadFavourites() {
+        if (repository == null || binding == null) return;
+        repository.getFavourites(favourites -> {
+            if (binding == null) return;
+            LinearLayout content = binding.messageContent;
+            while (content.getChildCount() > 3) {
+                content.removeViewAt(3);
+            }
+
+            int visibleCount = 0;
+            for (FavouriteEntity favourite : favourites) {
+                Tool tool = ToolCatalog.find(favourite.toolId);
+                if (tool == null) continue;
+                content.addView(createToolCard(tool));
+                visibleCount++;
+            }
+
+            if (visibleCount == 0) {
+                content.setGravity(android.view.Gravity.CENTER);
+                binding.messageIcon.setVisibility(View.VISIBLE);
+                binding.messageTitle.setText(R.string.favorites_empty_title);
+                binding.messageDescription.setText(R.string.favorites_empty_description);
+            } else {
+                content.setGravity(android.view.Gravity.TOP | android.view.Gravity.CENTER_HORIZONTAL);
+                binding.messageIcon.setVisibility(View.GONE);
+                binding.messageTitle.setText("Saved utilities");
+                binding.messageDescription.setText(visibleCount + " favorites · tap a tool to open it");
+            }
+        });
     }
 
     private View createToolCard(Tool tool) {
@@ -71,21 +94,51 @@ public class FavoritesFragment extends Fragment {
         card.setLayoutParams(cardParams);
 
         LinearLayout content = new LinearLayout(requireContext());
-        content.setOrientation(LinearLayout.VERTICAL);
-        content.setPadding(margin * 2, margin * 2, margin * 2, margin * 2);
+        content.setOrientation(LinearLayout.HORIZONTAL);
+        content.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        content.setPadding(margin * 2, margin, margin, margin);
+
+        LinearLayout textContent = new LinearLayout(requireContext());
+        textContent.setOrientation(LinearLayout.VERTICAL);
+        textContent.setPadding(0, margin, margin, margin);
         TextView title = new TextView(requireContext());
         title.setText(tool.getTitle());
         title.setTextColor(requireContext().getColor(R.color.text_primary));
         title.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_TitleSmall);
-        content.addView(title);
+        textContent.addView(title);
         TextView description = new TextView(requireContext());
         description.setText(tool.getDescription());
         description.setTextColor(requireContext().getColor(R.color.text_secondary));
         description.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodySmall);
-        content.addView(description);
+        textContent.addView(description);
+        content.addView(textContent, new LinearLayout.LayoutParams(
+                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+        MaterialButton remove = new MaterialButton(requireContext(), null,
+                com.google.android.material.R.attr.materialButtonOutlinedStyle);
+        remove.setText("Remove");
+        remove.setAllCaps(false);
+        remove.setMinWidth(0);
+        remove.setPadding(margin, 0, margin, 0);
+        content.addView(remove, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, dp(44)));
         card.addView(content);
         card.setOnClickListener(v -> openTool(tool));
+        remove.setOnClickListener(v -> {
+            repository.setFavourite(tool.getId(), false);
+            loadFavourites();
+        });
         return card;
+    }
+
+    private int dp(int value) {
+        return (int) (value * getResources().getDisplayMetrics().density);
+    }
+
+    @Override
+    public void onDestroyView() {
+        binding = null;
+        super.onDestroyView();
     }
 
     private void openTool(Tool tool) {

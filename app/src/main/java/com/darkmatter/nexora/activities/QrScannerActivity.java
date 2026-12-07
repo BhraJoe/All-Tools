@@ -30,8 +30,8 @@ public class QrScannerActivity extends AppCompatActivity {
         }
         options
                 .setPrompt(toolId != null && toolId.equals("barcode_scan")
-                        ? "Scan a barcode"
-                        : "Scan a QR code")
+                        ? "Align the barcode inside the frame"
+                        : "Align the QR code inside the frame")
                 .setBeepEnabled(true)
                 .setOrientationLocked(false)
                 .setCameraId(0);

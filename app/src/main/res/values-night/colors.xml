@@ -1,6 +1,28 @@
 <resources>
-    <color name="surface_card">#1D1B26</color>
-    <color name="text_primary">#F6F1FF</color>
-    <color name="text_secondary">#BDB7CA</color>
-    <color name="outline_soft">#36333F</color>
+    <color name="brand_navy">#100F16</color>
+    <color name="brand_blue">#D0BCFF</color>
+    <color name="brand_cyan">#4DD8B1</color>
+    <color name="surface_card">#25232D</color>
+    <color name="text_primary">#E6E0E9</color>
+    <color name="text_secondary">#CAC4D0</color>
+    <color name="outline_soft">#49454F</color>
+    <color name="icon_tile_tint">#335E4B8B</color>
+
+    <color name="color_night_on_primary">#381E72</color>
+    <color name="color_night_primary_container">#4F378B</color>
+    <color name="color_night_on_primary_container">#EADDFF</color>
+    <color name="color_night_on_secondary">#00382B</color>
+    <color name="color_night_secondary_container">#00513E</color>
+    <color name="color_night_on_secondary_container">#8CF8D2</color>
+    <color name="color_night_surface">#141218</color>
+    <color name="color_night_on_surface">#E6E0E9</color>
+    <color name="color_night_surface_variant">#49454F</color>
+    <color name="color_night_on_surface_variant">#CAC4D0</color>
+    <color name="color_night_outline">#938F99</color>
+    <color name="color_night_outline_variant">#49454F</color>
+    <color name="color_night_surface_container_lowest">#0F0D13</color>
+    <color name="color_night_surface_container_low">#1A181F</color>
+    <color name="color_night_surface_container">#211F26</color>
+    <color name="color_night_surface_container_high">#2B2930</color>
+    <color name="color_night_surface_container_highest">#36343B</color>
 </resources>

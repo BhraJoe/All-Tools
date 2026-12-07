@@ -44,7 +44,7 @@ public class HistoryFragment extends Fragment {
                 binding.messageTitle.setText("Recent utilities");
                 binding.messageDescription.setText(recents.size() + " tools opened");
                 binding.messageIcon.setText("◷");
-                LinearLayout root = (LinearLayout) binding.getRoot();
+                LinearLayout root = binding.messageContent;
                 root.setGravity(Gravity.TOP | Gravity.CENTER_HORIZONTAL);
                 for (RecentToolEntity recent : recents) {
                     Tool tool = ToolCatalog.find(recent.toolId);

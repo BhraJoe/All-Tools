@@ -6,4 +6,5 @@
     <color name="text_primary">#172033</color>
     <color name="text_secondary">#687287</color>
     <color name="outline_soft">#E4E8F0</color>
+    <color name="icon_tile_tint">#146750A4</color>
 </resources>

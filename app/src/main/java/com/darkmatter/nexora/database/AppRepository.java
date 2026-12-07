@@ -1,9 +1,13 @@
 package com.darkmatter.nexora.database;
 
 import android.content.Context;
+import android.os.Handler;
+import android.os.Looper;
 
+import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.function.Consumer;
 
 public class AppRepository {
     private final AppDao dao;
@@ -21,6 +25,33 @@ public class AppRepository {
         executor.execute(() -> {
             if (favourite) dao.setFavourite(new FavouriteEntity(toolId, System.currentTimeMillis()));
             else dao.removeFavourite(toolId);
+        });
+    }
+
+    public void isFavourite(String toolId, Consumer<Boolean> callback) {
+        executor.execute(() -> {
+            boolean favourite = dao.isFavourite(toolId);
+            new Handler(Looper.getMainLooper()).post(() -> callback.accept(favourite));
+        });
+    }
+
+    public void toggleFavourite(String toolId, Consumer<Boolean> callback) {
+        executor.execute(() -> {
+            boolean favourite = dao.isFavourite(toolId);
+            if (favourite) {
+                dao.removeFavourite(toolId);
+            } else {
+                dao.setFavourite(new FavouriteEntity(toolId, System.currentTimeMillis()));
+            }
+            boolean updatedFavourite = !favourite;
+            new Handler(Looper.getMainLooper()).post(() -> callback.accept(updatedFavourite));
+        });
+    }
+
+    public void getFavourites(Consumer<List<FavouriteEntity>> callback) {
+        executor.execute(() -> {
+            List<FavouriteEntity> favourites = dao.getFavourites();
+            new Handler(Looper.getMainLooper()).post(() -> callback.accept(favourites));
         });
     }
 
